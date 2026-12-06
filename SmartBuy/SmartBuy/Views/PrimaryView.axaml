@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:SmartBuy.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SmartBuy.Views.PrimaryView"
+             x:DataType="vm:PrimaryViewModel">
+             <Grid ColumnDefinitions="auto, *">
+                <StackPanel Grid.Column="0" Orientation="Vertical" Background="#2B2B2B">
+                    <ListBox ItemsSource="{Binding GettedCategories}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Button Content="{Binding Name}"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+                <WrapPanel Grid.Column="1">
+
+                </WrapPanel>
+             </Grid>
+</UserControl>

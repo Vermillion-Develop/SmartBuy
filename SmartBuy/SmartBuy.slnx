@@ -1,0 +1,10 @@
+﻿<Solution>
+  <Project Path="SmartBuy.Android/SmartBuy.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="SmartBuy.Browser/SmartBuy.Browser.csproj" />
+  <Project Path="SmartBuy.Desktop/SmartBuy.Desktop.csproj" />
+    <Deploy />
+  </Project>
+  <Project Path="SmartBuy/SmartBuy.csproj" />
+</Solution>

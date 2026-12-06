@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:SmartBuy.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SmartBuy.Views.MainView"
+             x:DataType="vm:MainViewModel">
+             <UserControl.Styles>
+                <Style Selector="Button">
+                    <Setter Property="Cursor" Value="Hand"/>
+                </Style>
+             </UserControl.Styles>
+             <Grid RowDefinitions="Auto, *, Auto" Background="White">
+                <Grid Grid.Row="0" Background="#63B7A3">
+                    <Button Background="Transparent" HorizontalAlignment="Left" Margin="20,10,0,10" MaxWidth="125" MinWidth="50">
+                        <Image HorizontalAlignment="Left" MaxWidth="125" MinWidth="50" Source="/Assets/logo.png"/>
+                    </Button>
+                    <TextBox Background="White" Foreground="Black" PlaceholderForeground="Black" PlaceholderText="Поиск товара" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"  MinWidth="300" MaxWidth="300" Margin="0,0,50,0">
+                        <TextBox.Styles>
+                            <Style Selector=":focus /template/ Border#PART_BorderElement">
+                                <Setter Property="Background" Value="white"/>
+                            </Style>
+                            <Style Selector=":pointerover /template/ Border#PART_BorderElement">
+                                <Setter Property="Background" Value="white"/>
+                            </Style>
+                        </TextBox.Styles>
+                    </TextBox>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Margin="0,20,10,20">
+                            <Image Width="30"  Source="/Assets/home.png" />
+                        </Button>
+                        <Button Margin="0,20,10,20">
+                            <Image Width="30" Source="/Assets/cart.png" />
+                        </Button>
+                        <Button Margin="0,20,10,20">
+                            <Image Width="30" Source="/Assets/orders.png" />
+                        </Button>
+                        <Button Margin="0,20,10,20">
+                                <Image Width="30" Source="/Assets/menu.png" />
+                            <Button.Flyout>
+                                <MenuFlyout>
+                                    <MenuItem>
+                                        <MenuItem.Header>
+                                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                                <Image Margin="0,0,15,0" VerticalAlignment="Center" Width="30" Source="/Assets/profile.png" />
+                                                <TextBlock VerticalAlignment="Center" Text="Профиль" />
+                                        </StackPanel>
+                                        </MenuItem.Header>
+                                    </MenuItem>
+                                    <MenuItem>
+                                        <MenuItem.Header>
+                                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                                <Image Margin="0,0,15,0" VerticalAlignment="Center" Width="30" Source="/Assets/notification.png" />
+                                                <TextBlock VerticalAlignment="Center" Text="Уведомления" />
+                                        </StackPanel>
+                                        </MenuItem.Header>
+                                    </MenuItem>
+                                    <MenuItem>
+                                        <MenuItem.Header>
+                                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                                <Image Margin="0,0,15,0" VerticalAlignment="Center" Width="30" Source="/Assets/settings.png" />
+                                                <TextBlock VerticalAlignment="Center" Text="Настройки" />
+                                        </StackPanel>
+                                        </MenuItem.Header>
+                                    </MenuItem>
+                                    <MenuItem>
+                                        <MenuItem.Header>
+                                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                                <Image Margin="0,0,15,0" VerticalAlignment="Center" Width="30" Source="/Assets/support.png" />
+                                                <TextBlock VerticalAlignment="Center" Text="Тех-поддержка" />
+                                        </StackPanel>
+                                        </MenuItem.Header>
+                                    </MenuItem>
+                                    <MenuItem>
+                                        <MenuItem.Header>
+                                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                                <Image Margin="0,0,15,0" VerticalAlignment="Center" Width="30" Source="/Assets/exit.png" />
+                                                <TextBlock VerticalAlignment="Center" Text="Выход" />
+                                        </StackPanel>
+                                        </MenuItem.Header>
+                                    </MenuItem>
+
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+                <ContentControl Grid.Row="1" Content="{Binding CurrentView}"/>
+                <Grid Grid.Row="2">
+
+                </Grid>
+             </Grid>
+</UserControl>
