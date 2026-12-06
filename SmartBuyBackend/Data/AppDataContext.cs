@@ -11,12 +11,14 @@ public class AppDataContext : DbContext
         
     }
     public DbSet<Category> Categories {get; set;}
+    public DbSet<SecondCategory> SecondCategories {get; set;}
     
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Category>().ToTable("category");
+        modelBuilder.Entity<SecondCategory>().ToTable("second_category");
         
     }   
 }

@@ -5,6 +5,7 @@ using System.Net.Http.Json;
 using System.Threading.Tasks;
 using SmartBuy.Services.Interfaces;
 using SmartBuyShared.Models;
+using SmartBuyShared.ModelsDTO;
 
 namespace SmartBuy.Services.Api;
 
@@ -29,6 +30,23 @@ public class ProductApi : IProductApi
             return response;
         }
         catch(Exception ex)
+        {
+            return null;
+        }
+    }
+
+    public async Task<List<SecondCategoryDTO>?> GetSecondCategoriesAsync()
+    {
+        try
+        {
+            var response = await _httpClient.GetFromJsonAsync<List<SecondCategoryDTO>>("api/Product/getSecondCategories");
+            if(response == null)
+            {
+                return null;
+            }
+            return response;
+        }
+        catch (Exception ex)
         {
             return null;
         }

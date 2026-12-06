@@ -2,19 +2,70 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:i="using:Avalonia.Xaml.Interactivity"
+             xmlns:ia="using:Avalonia.Xaml.Interactions.Core"
              xmlns:vm="using:SmartBuy.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SmartBuy.Views.PrimaryView"
              x:DataType="vm:PrimaryViewModel">
              <Grid ColumnDefinitions="auto, *">
                 <StackPanel Grid.Column="0" Orientation="Vertical" Background="#2B2B2B">
-                    <ListBox ItemsSource="{Binding GettedCategories}">
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <Button Content="{Binding Name}"/>
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
+                    <ListBox x:Name="ListCategories" ItemsSource="{Binding GettedCategories}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Button Padding="10" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Cursor="Hand" Background="Transparent">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock VerticalAlignment="Center" Text="{Binding Name}"/>
+                                    <Image Width="15" VerticalAlignment="Center" Margin="15,0,0,0" Source="/Assets/rightarrow.png" />
+                                </StackPanel>
+
+                                <i:Interaction.Behaviors>
+                                    <ia:EventTriggerBehavior EventName="PointerEntered">
+                                        <ia:InvokeCommandAction Command="{Binding #ListCategories.DataContext.OpenPopupCommand}" CommandParameter="{Binding}"/>
+                                    </ia:EventTriggerBehavior>
+
+                                    <ia:EventTriggerBehavior EventName="PointerExited">
+                                        <ia:InvokeCommandAction Command="{Binding #ListCategories.DataContext.StartCloseTimerCommand}"/>
+                                    </ia:EventTriggerBehavior>
+                                </i:Interaction.Behaviors>
+                            </Button>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    <ListBox.Styles>
+                        <Style Selector="ListBoxItem">
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Margin" Value="0"/>
+                            <Setter Property="MinWidth" Value="200"/>
+                        </Style>
+                    </ListBox.Styles>
+                </ListBox>
+                    <Popup PlacementTarget="{Binding #ListCategories}"
+                        Placement="RightEdgeAlignedTop"
+                        IsOpen="{Binding IsPopupOpen, Mode=TwoWay}">
+                        <Border Background="#474747">
+                            <i:Interaction.Behaviors>
+                                <ia:EventTriggerBehavior EventName="PointerEntered">
+                                    <ia:InvokeCommandAction Command="{Binding CancelCloseTimerCommand}"/>
+                                </ia:EventTriggerBehavior>
+
+                                <ia:EventTriggerBehavior EventName="PointerExited">
+                                    <ia:InvokeCommandAction Command="{Binding StartCloseTimerCommand}"/>
+                                </ia:EventTriggerBehavior>
+                            </i:Interaction.Behaviors>
+                            <ItemsControl ItemsSource="{Binding FilteredSecondCategories}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="10" Cursor="Hand" Background="Transparent">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Name}"/>
+                                                    <Image Margin="15,0,0,0" Width="15" Source="/Assets/rightarrow.png" />
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
+                    </Popup>
                 </StackPanel>
                 <WrapPanel Grid.Column="1">
 
