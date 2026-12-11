@@ -13,7 +13,7 @@
              </UserControl.Styles>
              <Grid RowDefinitions="Auto, *, Auto" Background="White">
                 <Grid Grid.Row="0" Background="#63B7A3">
-                    <Button Background="Transparent" HorizontalAlignment="Left" Margin="20,10,0,10" MaxWidth="125" MinWidth="50">
+                    <Button Command="{Binding OpenCatalogViewCommand}" Background="Transparent" HorizontalAlignment="Left" Margin="20,10,0,10" MaxWidth="125" MinWidth="50">
                         <Image HorizontalAlignment="Left" MaxWidth="125" MinWidth="50" Source="/Assets/logo.png"/>
                     </Button>
                     <TextBox Background="White" Foreground="Black" PlaceholderForeground="Black" PlaceholderText="Поиск товара" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"  MinWidth="300" MaxWidth="300" Margin="0,0,50,0">

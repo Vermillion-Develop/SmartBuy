@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
+using MsBox.Avalonia;
 using SmartBuy.Services.Interfaces;
 using SmartBuyShared.Models;
 using SmartBuyShared.ModelsDTO;
@@ -22,15 +23,28 @@ public class ProductApi : IProductApi
     {
         try
         {
-            var response = await _httpClient.GetFromJsonAsync<List<Category>>("api/Product/getCategories");
-            if(response == null)
+            var response = await _httpClient.GetAsync("api/Product/getCategories");
+            
+            if (!response.IsSuccessStatusCode)
             {
+                var serverError = await response.Content.ReadAsStringAsync();
+                await MessageBoxManager.GetMessageBoxStandard(
+                    "Ошибка сервера", 
+                    $"Код {(int)response.StatusCode}: {serverError}",
+                    MsBox.Avalonia.Enums.ButtonEnum.Ok, 
+                    MsBox.Avalonia.Enums.Icon.Error).ShowAsync();
                 return null;
             }
-            return response;
+
+            return await response.Content.ReadFromJsonAsync<List<Category>>();
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
+            await MessageBoxManager.GetMessageBoxStandard(
+                "Ошибка", 
+                ex.Message,
+                MsBox.Avalonia.Enums.ButtonEnum.Ok, 
+                MsBox.Avalonia.Enums.Icon.Error).ShowAsync();
             return null;
         }
     }
@@ -47,6 +61,23 @@ public class ProductApi : IProductApi
             return response;
         }
         catch (Exception ex)
+        {
+            return null;
+        }
+    }
+
+    public async Task<List<ProductDTO>?> GetAllProducts()
+    {
+        try
+        {
+            var response = await _httpClient.GetFromJsonAsync<List<ProductDTO>>("api/Product/getProducts");
+            if(response == null)
+            {
+                return null;
+            }
+            return response;
+        }
+        catch (Exception )
         {
             return null;
         }

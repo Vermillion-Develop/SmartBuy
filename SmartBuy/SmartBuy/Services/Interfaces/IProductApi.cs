@@ -10,4 +10,5 @@ public interface IProductApi
 {
     Task<List<Category>?> GetCategoriesAsync();
     Task<List<SecondCategoryDTO>?> GetSecondCategoriesAsync();
+    Task<List<ProductDTO>?> GetAllProducts();
 }

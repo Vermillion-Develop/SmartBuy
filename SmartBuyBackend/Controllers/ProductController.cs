@@ -18,20 +18,17 @@ namespace SmartBuyBackend.Controllers
             _context = context;
         }
         [HttpGet("getCategories")]
-        public async Task<List<Category>?> GetCategories()
+        public async Task<ActionResult<List<Category>>> GetCategories()
         {
             try
             {
                 var list = await _context.Categories.ToListAsync();
-                if(list == null || list.Count < 1)
-                {
-                    return null;
-                }
-                return list;
+                return Ok(list); 
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                return null;
+                var errorMessage = ex.InnerException?.Message ?? ex.Message;
+                return StatusCode(500, errorMessage);
             }
         }
 
@@ -59,6 +56,37 @@ namespace SmartBuyBackend.Controllers
             catch(Exception ex)
             {
                 return null;
+            }
+        }
+        [HttpGet("getProducts")]
+        public async Task<ActionResult<List<ProductDTO>?>> GetProductAsync()
+        {
+            try
+            {
+                var list = await (from p in _context.Products
+                join c in _context.SecondCategories on p.SecondCategory equals c.Id
+                join k in _context.Categories on c.IdCategory equals k.Id 
+                select new ProductDTO()
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Cost = p.Cost,
+                    Description = p.Description,
+                    IsAvailable = p.IsAvailable,
+                    SecondCategory = p.SecondCategory,
+                    IsAdult = p.IsAdult,
+                    Seller = p.Seller,
+                    ///////////////////
+                    SecondCategoryName = c.Name,
+                    CategoryId = c.IdCategory,
+                    CategoryName = k.Name,
+                    ImagesProd = _context.ProductImages.Where(x => x.IdProduct == p.Id).ToList()
+                }).ToListAsync();
+                return Ok(list);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500);
             }
         }
     }
