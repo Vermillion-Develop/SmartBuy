@@ -77,8 +77,8 @@
 
                 <!--Значок загрузки и ниже каталог товаров-->
 
-                <Image ZIndex="5" IsVisible="{Binding IsLoaded}" Grid.Column="1" Width="100" HorizontalAlignment="Center" VerticalAlignment="Center" anim:ImageBehavior.AnimatedSource="avares://SmartBuy/Assets/loadCircle.gif" />
-                    <ListBox x:Name="ProductList"  Grid.Column="1"  HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="WhiteSmoke" ItemsSource="{Binding FilteredProducts}">
+                <Image ZIndex="5" IsVisible="{Binding IsLoaded}" Grid.Column="1" Width="100" HorizontalAlignment="Center" VerticalAlignment="Center" anim:ImageBehavior.AnimatedSource="avares://SmartBuy/Assets/loadCircle.gif"/>
+                    <ListBox x:Name="ProductList"  Grid.Column="1"  HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#4E333F" ItemsSource="{Binding FilteredProducts}">
                         <ListBox.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <WrapPanel Orientation="Horizontal"/>
@@ -86,17 +86,22 @@
                         </ListBox.ItemsPanel>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <Border Background="#2B2B2B" BorderThickness="1" Width="250" Height="250" BorderBrush="Black" CornerRadius="15" ClipToBounds="True">
+                                <Border Background="#2B2B2B" BorderThickness="1" Width="300" Height="350" BorderBrush="Black" CornerRadius="15" ClipToBounds="True">
                                     <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                                        <StackPanel VerticalAlignment="Center"  Orientation="Vertical">
-                                            <Image HorizontalAlignment="Center" Source="{Binding PrimaryImage}" Width="100"/>
+                                        <Image Source="/Assets/korona.jpg" VerticalAlignment="Stretch" HorizontalAlignment="Left" ZIndex="-1"/>
+                                        <Image Source="/Assets/korona.jpg" VerticalAlignment="Stretch" HorizontalAlignment="Right" ZIndex="-1"/>
+                                        <Image Source="/Assets/korona.jpg" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" ZIndex="0"/>
+                                       <StackPanel VerticalAlignment="Center"  Orientation="Vertical">
+                                            <Border HorizontalAlignment="Center" ClipToBounds="True" CornerRadius="25" BorderThickness="1" Width="200">
+                                                <Image Source="{Binding PrimaryImage}" />
+                                            </Border>
                                             <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="{Binding Name}"/>
                                             <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="{Binding Cost}"/>
                                         </StackPanel>
-                                        <Button Foreground="White" Background="#63B7A3" Content="Подробнее" Padding="0,10,0,10" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" HorizontalContentAlignment="Center">
+                                        <Button Foreground="White" Background="#601F3E" Content="Подробнее" Padding="0,10,0,10" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" HorizontalContentAlignment="Center">
                                             <Button.Styles>
                                                 <Style Selector=":pointerover /template/ ContentPresenter">
-                                                    <Setter Property="Background" Value="#74D0BB" />
+                                                    <Setter Property="Background" Value="#7E234F" />
                                                     <Setter Property="Foreground" Value="White" />
                                                 </Style>
                                             </Button.Styles>

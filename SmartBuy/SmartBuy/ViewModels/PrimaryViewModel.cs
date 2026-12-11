@@ -223,4 +223,10 @@ public partial class PrimaryViewModel : ViewModelBase
             PrimaryImage = PrimaryImg
         });
     }
+
+    [RelayCommand]
+    public async Task OpenFormProductAsync()
+    {
+        
+    }
 }
