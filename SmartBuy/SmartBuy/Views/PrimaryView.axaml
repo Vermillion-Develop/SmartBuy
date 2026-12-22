@@ -78,7 +78,7 @@
                 <!--Значок загрузки и ниже каталог товаров-->
 
                 <Image ZIndex="5" IsVisible="{Binding IsLoaded}" Grid.Column="1" Width="100" HorizontalAlignment="Center" VerticalAlignment="Center" anim:ImageBehavior.AnimatedSource="avares://SmartBuy/Assets/loadCircle.gif"/>
-                    <ListBox x:Name="ProductList"  Grid.Column="1"  HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#4E333F" ItemsSource="{Binding FilteredProducts}">
+                    <ListBox x:Name="ProductList"  Grid.Column="1"  HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="GhostWhite" ItemsSource="{Binding FilteredProducts}">
                         <ListBox.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <WrapPanel Orientation="Horizontal"/>
@@ -98,7 +98,7 @@
                                             <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="{Binding Name}"/>
                                             <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="{Binding Cost}"/>
                                         </StackPanel>
-                                        <Button Foreground="White" Background="#601F3E" Content="Подробнее" Padding="0,10,0,10" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" HorizontalContentAlignment="Center">
+                                        <Button Command="{Binding $parent[ListBox].DataContext.OpenFormProductCommand}" CommandParameter="{Binding}" Foreground="White" Background="#601F3E" Content="Подробнее" Padding="0,10,0,10" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" HorizontalContentAlignment="Center">
                                             <Button.Styles>
                                                 <Style Selector=":pointerover /template/ ContentPresenter">
                                                     <Setter Property="Background" Value="#7E234F" />

@@ -1,0 +1,187 @@
+<mxfile host="65bd71144e">
+    <diagram id="Eq7FVAIGN-mXXAqdctb3" name="ERD_Logic">
+        <mxGraphModel dx="991" dy="1718" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="oTDzHywCl_4yoyVtWX4D-5" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;User&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK int&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;enum(&#39;Покупатель&#39;, &#39;Продавец&#39;, &#39;Тех-поддержка&#39;,&#39;Администратор&#39;, &#39;Менеджер&#39;)&lt;/td&gt;&lt;td&gt;Role&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;enum(&#39;Активный&#39;, &#39;Заблокирован&#39;, &#39;Удален&#39;)&lt;/td&gt;&lt;td&gt;Account_status&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;timestamp&lt;/td&gt;&lt;td&gt;Last_seen_at&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;bool&lt;/td&gt;&lt;td&gt;Is_online&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;FK1 int&lt;/td&gt;&lt;td&gt;Datalogs(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(150)&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(150)&lt;/td&gt;&lt;td&gt;Second_name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(150)&lt;/td&gt;&lt;td&gt;Patronymic&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(20)&lt;/td&gt;&lt;td&gt;Phone&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;bytea&lt;/td&gt;&lt;td&gt;Image&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;timestamp&lt;/td&gt;&lt;td&gt;Created_at&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;boolean&lt;/td&gt;&lt;td&gt;IsPersonalityData&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="260" width="570" x="920" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="oTDzHywCl_4yoyVtWX4D-6" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Datalogs&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK int&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(255)&lt;/td&gt;&lt;td&gt;Email&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;text&lt;/td&gt;&lt;td&gt;Hashed_password&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="90" width="320" x="1170" y="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-23" edge="1" parent="1" source="oTDzHywCl_4yoyVtWX4D-9" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.319;exitDx=0;exitDy=0;entryX=0.001;entryY=0.112;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitPerimeter=0;" target="oTDzHywCl_4yoyVtWX4D-5">
+                    <mxGeometry relative="1" x="0.1647" as="geometry">
+                        <mxPoint x="870.0000000000002" y="310" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-24" edge="1" parent="1" source="oTDzHywCl_4yoyVtWX4D-9" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.001;exitY=0.374;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.115;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=ERone;endFill=0;startArrow=ERmany;startFill=0;" target="oTDzHywCl_4yoyVtWX4D-5">
+                    <mxGeometry relative="1" x="0.142" as="geometry">
+                        <mxPoint x="860" y="320" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-56" edge="1" parent="1" source="oTDzHywCl_4yoyVtWX4D-9" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.804;exitDx=0;exitDy=0;entryX=0.998;entryY=0.286;entryDx=0;entryDy=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitPerimeter=0;entryPerimeter=0;" target="Se_i87RsBQGmI7yb62aP-53">
+                    <mxGeometry relative="1" x="-0.1441" as="geometry"/>
+                </mxCell>
+                <mxCell id="oTDzHywCl_4yoyVtWX4D-9" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Order&lt;/div&gt;&amp;nbsp;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK int&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;enum(&#39;В пути&#39;, &#39;Получен&#39;,&#39;Отменен&#39;, &#39;На сборке&#39;, &#39;Прошел сортировку&#39;, &#39;Прибыл&#39;, &#39;Готов к получению&#39;, &#39;Возвращен&#39;)&lt;/td&gt;&lt;td&gt;Status&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;timestamp&lt;/td&gt;&lt;td&gt;Date_status_changed&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;FK1 int&lt;/td&gt;&lt;td&gt;User_buyer(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;FK2 int&lt;/td&gt;&lt;td&gt;User_seller(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;timestamp&lt;/td&gt;&lt;td&gt;Date_ordered&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;decimal(10,2)&lt;/td&gt;&lt;td&gt;Total_cost&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;int&lt;/td&gt;&lt;td&gt;Product_quantity&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;enum(&#39;Доставка&#39;, &#39;Самовывоз&#39;)&lt;/td&gt;&lt;td&gt;Type_delivery(id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;span style=&quot;color: rgb(63, 63, 63);&quot;&gt;enum(&#39;Оплата при получении&#39;, &#39;Оплата сразу&#39;)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Type_payment(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(255)&lt;/td&gt;&lt;td&gt;Home&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;FK3 int&lt;/td&gt;&lt;td&gt;Street&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="305" width="760" x="920" y="-120" as="geometry"/>
+                </mxCell>
+                <mxCell id="oTDzHywCl_4yoyVtWX4D-20" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Option&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(255)&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;text&lt;/td&gt;&lt;td&gt;Description&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="90" width="180" x="370" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="oTDzHywCl_4yoyVtWX4D-21" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Users_options&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK1&lt;/td&gt;&lt;td&gt;User(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;PK2&lt;/td&gt;&lt;td&gt;Option(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;boolean&lt;/td&gt;&lt;td&gt;IsOn&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="90" width="180" x="630" y="400" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-42" edge="1" parent="1" source="oTDzHywCl_4yoyVtWX4D-31" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=-0.001;exitY=0.129;exitDx=0;exitDy=0;entryX=1.001;entryY=0.129;entryDx=0;entryDy=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitPerimeter=0;entryPerimeter=0;" target="oTDzHywCl_4yoyVtWX4D-9">
+                    <mxGeometry relative="1" x="-0.1527" as="geometry"/>
+                </mxCell>
+                <mxCell id="oTDzHywCl_4yoyVtWX4D-31" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Product_in_cart&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK1 int&lt;/td&gt;&lt;td&gt;Order(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;PK2 int&lt;/td&gt;&lt;td&gt;User(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;PK3 int&lt;/td&gt;&lt;td&gt;Product(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;int&lt;/td&gt;&lt;td&gt;Quantity&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;boolean&lt;/td&gt;&lt;td&gt;IsSelected&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;decimal(10,2)&lt;/td&gt;&lt;td&gt;TotalCost&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="215" width="270" x="1750" y="290" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-34" edge="1" parent="1" source="oTDzHywCl_4yoyVtWX4D-33" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=1;exitY=0.608;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.999;entryY=0.174;entryDx=0;entryDy=0;entryPerimeter=0;" target="oTDzHywCl_4yoyVtWX4D-34">
+                    <mxGeometry relative="1" x="0.6903" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1260" y="1168.6"/>
+                            <mxPoint x="1260" y="1247.8"/>
+                        </Array>
+                        <mxPoint x="910" y="1180" as="sourcePoint"/>
+                        <mxPoint x="1350" y="1260" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="oTDzHywCl_4yoyVtWX4D-33" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Comments_product&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK1&lt;/td&gt;&lt;td&gt;Product(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;PK2&lt;/td&gt;&lt;td&gt;Comment(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;PK3&lt;/td&gt;&lt;td&gt;User(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;br&gt;&lt;/td&gt;&lt;td&gt;&lt;br&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="80" width="320" x="921" y="1120" as="geometry"/>
+                </mxCell>
+                <mxCell id="oTDzHywCl_4yoyVtWX4D-34" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Comment&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK int&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;text&lt;/td&gt;&lt;td&gt;Description&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;timestamp&lt;/td&gt;&lt;td&gt;CreatedAt&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;span style=&quot;color: rgb(63, 63, 63);&quot;&gt;enum(&#39;Добавлен&#39;, &#39;Удален&#39;, &#39;Скрыт&#39;)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Status&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;enum(&#39;Ответ на отзыв&#39;, &#39;Отзыв&#39;)&lt;/td&gt;&lt;td&gt;Type&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;decimal(2,1)&lt;/td&gt;&lt;td&gt;Rate&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;int&lt;/td&gt;&lt;td&gt;Like&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="160" width="420" x="820" y="1220" as="geometry"/>
+                </mxCell>
+                <mxCell id="oTDzHywCl_4yoyVtWX4D-35" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Image&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;FK1&lt;/td&gt;&lt;td&gt;Product(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;bytea&lt;/td&gt;&lt;td&gt;CodedImage&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;boolean&lt;/td&gt;&lt;td&gt;IsPrimary&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="100" width="210" x="1290" y="1020" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-15" edge="1" parent="1" source="oTDzHywCl_4yoyVtWX4D-5" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.462;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;exitPerimeter=0;endArrow=ERone;endFill=0;startArrow=ERmany;startFill=0;" target="oTDzHywCl_4yoyVtWX4D-6">
+                    <mxGeometry relative="1" x="-0.185" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1550" y="420.1"/>
+                            <mxPoint x="1550" y="222.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-22" edge="1" parent="1" source="Se_i87RsBQGmI7yb62aP-20" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.001;exitY=0.214;exitDx=0;exitDy=0;entryX=0;entryY=0.109;entryDx=0;entryDy=0;entryPerimeter=0;exitPerimeter=0;endArrow=ERone;endFill=0;startArrow=ERmany;startFill=0;" target="oTDzHywCl_4yoyVtWX4D-5">
+                    <mxGeometry relative="1" x="0.0158" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="888.9" y="616"/>
+                            <mxPoint x="888.9" y="328.3"/>
+                        </Array>
+                        <mxPoint x="919.9999999999999" y="616.87" as="sourcePoint"/>
+                        <mxPoint x="918.2900000000001" y="328.75000000000006" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-20" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;CardsUser&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK int&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;FK1 int&lt;/td&gt;&lt;td&gt;User(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(255)&lt;/td&gt;&lt;td&gt;Payment_token&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;char(4)&lt;/td&gt;&lt;td&gt;Last4_digits&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;enum(&#39;МИР&#39;, &#39;Visa&#39;, &#39;Mastercard&#39;)&lt;/td&gt;&lt;td&gt;Payment_system&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(30)&lt;/td&gt;&lt;td&gt;Bank_code&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;enum(&#39;Дебетовая&#39;, &#39;Кредитная&#39;)&lt;/td&gt;&lt;td&gt;Card_type&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;enum(&#39;Активная&#39;,&amp;nbsp; &#39;Заморожена&#39;, &#39;Просрочена&#39;, &#39;Отключена&#39;&lt;/td&gt;&lt;td&gt;Status&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;boolean&lt;/td&gt;&lt;td&gt;IsDefault&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;char(5)&lt;/td&gt;&lt;td&gt;ExpirationDate&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="215" width="570" x="920" y="570" as="geometry"/>
+                </mxCell>
+                <mxCell id="ZFD6GxS8mWGN5bvAdZIQ-1" edge="1" parent="1" source="Se_i87RsBQGmI7yb62aP-25" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.001;entryY=0.108;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;" target="oTDzHywCl_4yoyVtWX4D-5">
+                    <mxGeometry relative="1" x="-0.0001" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="910" y="978"/>
+                            <mxPoint x="910" y="328.1"/>
+                        </Array>
+                        <mxPoint x="840.0000000000002" y="700" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-25" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Product&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK int&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(255)&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;decimal(10,2)&lt;/td&gt;&lt;td&gt;Cost&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;text&lt;/td&gt;&lt;td&gt;Description&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;boolean&lt;/td&gt;&lt;td&gt;IsAvailable&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;FK1 int&lt;/td&gt;&lt;td&gt;Second_category(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;boolean&lt;/td&gt;&lt;td&gt;IsAdult&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;FK2 int&lt;/td&gt;&lt;td&gt;User_seller(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;br&gt;&lt;/td&gt;&lt;td&gt;&lt;br&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="270" width="320" x="920" y="820" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-28" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Second_category&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(255)&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;FK1 int&lt;/td&gt;&lt;td&gt;Category(Id)&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="90" width="210" x="1290" y="820" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-29" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Category&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(255)&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="70" width="210" x="1290" y="930" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-31" edge="1" parent="1" source="Se_i87RsBQGmI7yb62aP-25" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.999;exitY=0.446;exitDx=0;exitDy=0;entryX=0.006;entryY=0.303;entryDx=0;entryDy=0;entryPerimeter=0;exitPerimeter=0;endArrow=ERone;endFill=0;startArrow=ERmany;startFill=0;" target="Se_i87RsBQGmI7yb62aP-28">
+                    <mxGeometry relative="1" x="-0.1568" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-33" edge="1" parent="1" source="Se_i87RsBQGmI7yb62aP-28" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1.002;exitY=0.711;exitDx=0;exitDy=0;entryX=0.999;entryY=0.372;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitPerimeter=0;" target="Se_i87RsBQGmI7yb62aP-29">
+                    <mxGeometry relative="1" x="-0.0631" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-35" edge="1" parent="1" source="oTDzHywCl_4yoyVtWX4D-33" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.002;exitY=0.818;exitDx=0;exitDy=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitPerimeter=0;entryX=0.001;entryY=0.108;entryDx=0;entryDy=0;entryPerimeter=0;" target="oTDzHywCl_4yoyVtWX4D-5">
+                    <mxGeometry relative="1" x="0.0201" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="890" y="1185.4"/>
+                            <mxPoint x="890" y="328.1"/>
+                        </Array>
+                        <mxPoint x="890" y="330" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-36" edge="1" parent="1" source="oTDzHywCl_4yoyVtWX4D-33" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.003;exitY=0.355;exitDx=0;exitDy=0;entryX=0.002;entryY=0.102;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitPerimeter=0;" target="Se_i87RsBQGmI7yb62aP-25">
+                    <mxGeometry relative="1" x="0.0367" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-41" edge="1" parent="1" source="oTDzHywCl_4yoyVtWX4D-31" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.997;entryY=0.097;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.004;exitY=0.299;exitDx=0;exitDy=0;exitPerimeter=0;" target="Se_i87RsBQGmI7yb62aP-25">
+                    <mxGeometry relative="1" x="-0.0188" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1550" y="354.3"/>
+                            <mxPoint x="1550" y="800"/>
+                            <mxPoint x="1260" y="800"/>
+                            <mxPoint x="1260" y="846.2"/>
+                        </Array>
+                        <mxPoint x="1670" y="390" as="sourcePoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-43" edge="1" parent="1" source="oTDzHywCl_4yoyVtWX4D-31" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.215;exitDx=0;exitDy=0;entryX=0.999;entryY=0.098;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitPerimeter=0;" target="oTDzHywCl_4yoyVtWX4D-5">
+                    <mxGeometry relative="1" x="-0.0083" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1550" y="336.2"/>
+                            <mxPoint x="1550" y="324.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-49" edge="1" parent="1" source="oTDzHywCl_4yoyVtWX4D-35" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=-0.002;exitY=0.466;exitDx=0;exitDy=0;entryX=0.998;entryY=0.096;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitPerimeter=0;" target="Se_i87RsBQGmI7yb62aP-25">
+                    <mxGeometry relative="1" x="-0.0255" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-50" edge="1" parent="1" source="oTDzHywCl_4yoyVtWX4D-21" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;endArrow=ERone;endFill=0;startArrow=ERmany;startFill=0;">
+                    <mxGeometry relative="1" x="-0.0025" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="890" y="422.5"/>
+                            <mxPoint x="890" y="330"/>
+                            <mxPoint x="920" y="330"/>
+                        </Array>
+                        <mxPoint x="920" y="330" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-51" edge="1" parent="1" source="oTDzHywCl_4yoyVtWX4D-21" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.999;entryY=0.31;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;" target="oTDzHywCl_4yoyVtWX4D-20">
+                    <mxGeometry relative="1" x="-0.053" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-57" edge="1" parent="1" source="Se_i87RsBQGmI7yb62aP-53" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.01;exitY=0.719;exitDx=0;exitDy=0;entryX=0.993;entryY=0.313;entryDx=0;entryDy=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;entryPerimeter=0;exitPerimeter=0;" target="Se_i87RsBQGmI7yb62aP-54">
+                    <mxGeometry relative="1" x="0.0486" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-53" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Street&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK int&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(255)&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;FK1 int&lt;/td&gt;&lt;td&gt;District(Id)&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="90" width="180" x="680" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-58" edge="1" parent="1" source="Se_i87RsBQGmI7yb62aP-54" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=-0.002;exitY=0.719;exitDx=0;exitDy=0;entryX=0.002;entryY=0.421;entryDx=0;entryDy=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;entryPerimeter=0;exitPerimeter=0;" target="Se_i87RsBQGmI7yb62aP-55">
+                    <mxGeometry relative="1" x="0.0715" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="420" y="184.7"/>
+                            <mxPoint x="420" y="247.4"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-54" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;District&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK int&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(255)&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;FK1 int&lt;/td&gt;&lt;td&gt;Town(Id)&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="90" width="180" x="440" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-55" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Town&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK int&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(255)&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="65" width="180" x="440" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="d6cNQAeVXLI7UWw8vpWW-2" edge="1" parent="1" source="Se_i87RsBQGmI7yb62aP-59" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.996;entryY=0.308;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;" target="Se_i87RsBQGmI7yb62aP-60">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-59" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Options_product&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK1&lt;/td&gt;&lt;td&gt;Product(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;PK2&lt;/td&gt;&lt;td&gt;Attribute(Id)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(255)&lt;/td&gt;&lt;td&gt;Value_option&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="90" width="200" x="640" y="770" as="geometry"/>
+                </mxCell>
+                <mxCell id="Se_i87RsBQGmI7yb62aP-60" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;box-sizing: border-box; width: 100%; background: rgb(228, 228, 228); padding: 2px;&quot;&gt;Attribute&lt;/div&gt;&lt;table style=&quot;width:100%;font-size:1em;&quot; cellpadding=&quot;2&quot; cellspacing=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;PK&lt;/td&gt;&lt;td&gt;Id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;varchar(255)&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;span style=&quot;color: rgb(63, 63, 63);&quot;&gt;enum(&#39;дюймы&#39;,&#39; см&#39;,&#39;кг&#39;,&#39;гр&#39;)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Nunit&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+                    <mxGeometry height="90" width="390" x="180" y="740" as="geometry"/>
+                </mxCell>
+                <mxCell id="d6cNQAeVXLI7UWw8vpWW-1" edge="1" parent="1" source="Se_i87RsBQGmI7yb62aP-59" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.004;entryY=0.1;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;" target="Se_i87RsBQGmI7yb62aP-25">
+                    <mxGeometry relative="1" x="-0.0131" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

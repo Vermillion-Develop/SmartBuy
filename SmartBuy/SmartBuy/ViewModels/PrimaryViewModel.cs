@@ -185,7 +185,7 @@ public partial class PrimaryViewModel : ViewModelBase
     private async Task IsLoadingAsync()
     {
         IsLoaded = true;
-        await Task.Delay(3000);
+        await Task.Delay(2000);
         IsLoaded = false;
     }
 
@@ -225,8 +225,9 @@ public partial class PrimaryViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    public async Task OpenFormProductAsync()
+    public async Task OpenFormProductAsync(ProductUI selectedProduct)
     {
-        
+        await IsLoadingAsync();
+        await _mainView.OpenProductForm(selectedProduct);
     }
 }
