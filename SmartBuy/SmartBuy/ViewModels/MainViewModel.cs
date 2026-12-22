@@ -1,7 +1,13 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using SmartBuy.Services.StaticClasses;
+using SmartBuy.Views;
 using SmartBuyShared.Enumerations;
 using SmartBuyShared.Models;
 using SmartBuyShared.ModelsDTO;
@@ -12,6 +18,9 @@ public partial class MainViewModel : ViewModelBase
 {
     [ObservableProperty]
     private object _currentView;
+
+    [ObservableProperty]
+    private bool _loginView = false;
     public MainViewModel()
     {
         CurrentView = new PrimaryViewModel(this);
@@ -25,9 +34,14 @@ public partial class MainViewModel : ViewModelBase
 
     public async Task OpenProductForm(ProductUI product)
     {
+        LoginView = true;
         CurrentView = new ProductFormViewModel(this, product);
     }
 
-   
-
+    [RelayCommand]
+    public async Task CloseLoginView()
+    {
+        LoginView = false;
+    }
+    
 }

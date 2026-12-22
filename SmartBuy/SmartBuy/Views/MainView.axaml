@@ -90,5 +90,84 @@
                 <Grid Grid.Row="2">
 
                 </Grid>
+                <!-- ОКНО АВТОРИЗАЦИИ -->
+                <Grid ColumnDefinitions="20*, 60*, 20*" RowDefinitions="20*, 60*, 20*" IsVisible="False" ZIndex="5" Background="#BB000000" Grid.RowSpan="3">
+                    <Border MaxWidth="500" VerticalAlignment="Center" CornerRadius="10" Grid.Row="1" Grid.Column="1" ClipToBounds="True">
+                    <StackPanel Background="#CFCFCF">
+                        <Grid Background="#45162D">
+                            <Image Source="/Assets/logo.png" Width="125" Margin="5,0,0,0" HorizontalAlignment="Left"/>
+                            <TextBlock Foreground="White" HorizontalAlignment="Center"   FontSize="20" VerticalAlignment="Center" Text="Авторизация" />
+                            <Button Command="{Binding CloseLoginViewCommand}" Content="X" HorizontalAlignment="Right" VerticalAlignment="Top" Background="#A5165B" Foreground="White">
+                                <Button.Styles>
+                                    <Style Selector=":pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="#9E2E64" />
+                                        <Setter Property="Foreground" Value="White" />
+                                    </Style>
+                                </Button.Styles>
+                            </Button>
+                        </Grid>
+                        <TextBox Margin="5" PlaceholderText="E-mail"/>
+                        <TextBox Margin="5" PlaceholderText="Пароль" />
+                        <StackPanel Margin="5,5,5,10" Orientation="Horizontal">
+                            <Button Background="#9E2E64" Foreground="White" Margin="0,0,3,0" Content="Войти">
+                                <Button.Styles>
+                                    <Style Selector=":pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="#A54975" />
+                                        <Setter Property="Foreground" Value="WhiteSmoke" />
+                                    </Style>
+                                </Button.Styles>
+                            </Button>
+                            <Button Background="#9E2E64" Foreground="White" Content="Регистрация">
+                                <Button.Styles>
+                                    <Style Selector=":pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="#A54975" />
+                                        <Setter Property="Foreground" Value="WhiteSmoke" />
+                                    </Style>
+                                </Button.Styles>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ОКНО РЕГИСТРАЦИИ -->
+                 <Grid ColumnDefinitions="20*, 60*, 20*" RowDefinitions="20*, 60*, 20*" IsVisible="true" ZIndex="5" Background="#BB000000" Grid.RowSpan="3">
+                    <Border MaxWidth="800" VerticalAlignment="Center" CornerRadius="10" Grid.Row="1" Grid.Column="1" ClipToBounds="True">
+                    <StackPanel Background="#CFCFCF">
+                        <Grid Background="#45162D">
+                            <Image Source="/Assets/logo.png" Width="125" Margin="5,0,0,0" HorizontalAlignment="Left"/>
+                            <TextBlock Foreground="White" HorizontalAlignment="Center"   FontSize="20" VerticalAlignment="Center" Text="Регистрация" />
+                            <Button Command="{Binding CloseLoginViewCommand}" Content="X" HorizontalAlignment="Right" VerticalAlignment="Top" Background="#A5165B" Foreground="White">
+                                <Button.Styles>
+                                    <Style Selector=":pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="#9E2E64" />
+                                        <Setter Property="Foreground" Value="White" />
+                                    </Style>
+                                </Button.Styles>
+                            </Button>
+                        </Grid>
+                        <TextBox Margin="5" PlaceholderText="E-mail"/>
+                        <TextBox Margin="5" PlaceholderText="Пароль" />
+                        <StackPanel Margin="5,5,5,10" Orientation="Horizontal">
+                            <Button Background="#9E2E64" Foreground="White" Margin="0,0,3,0" Content="Войти">
+                                <Button.Styles>
+                                    <Style Selector=":pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="#A54975" />
+                                        <Setter Property="Foreground" Value="WhiteSmoke" />
+                                    </Style>
+                                </Button.Styles>
+                            </Button>
+                            <Button Background="#9E2E64" Foreground="White" Content="Регистрация">
+                                <Button.Styles>
+                                    <Style Selector=":pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="#A54975" />
+                                        <Setter Property="Foreground" Value="WhiteSmoke" />
+                                    </Style>
+                                </Button.Styles>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                    </Border>
+                </Grid>
              </Grid>
 </UserControl>
