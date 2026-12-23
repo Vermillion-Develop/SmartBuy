@@ -56,5 +56,54 @@ namespace SmartBuyBackend.Controllers
                 return StatusCode(500);
             }
         }
+
+        [HttpPost("getRegistered")]
+        public async Task<ActionResult> SignUp([FromBody] RequestSignUpDTO request)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                var existedUser = await (from u in _context.Users 
+                join d in _context.UserDatalogs 
+                on u.Datalogs equals d.Id
+                where d.Email == request.Email select new UserDTO()
+                {
+                    Id = u.Id
+                }).FirstOrDefaultAsync();
+                if(existedUser != null)
+                {
+                    return BadRequest();
+                }
+                var newDataLog = new Datalogs()
+                {
+                    Email = request.Email,
+                    HashedPassword = request.Password  
+                };
+                await _context.UserDatalogs.AddAsync(newDataLog);
+                await _context.SaveChangesAsync();
+
+                var newUser = new User()
+                {
+                  Datalogs = newDataLog.Id,
+                  CreatedAt = DateTime.UtcNow,
+                  Name = request.Name,
+                  SecondName = request.SecondName,
+                  Patronymic = request.Patronymic,
+                  LastSeenAt = DateTime.UtcNow,
+                  Phone = request.Phone,
+                  Role = request.Role,
+                  IsPersonalityData = true
+                };
+                await _context.Users.AddAsync(newUser);
+                await  _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return StatusCode(200);
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync();
+                return StatusCode(500);
+            }
+        }
     }
 }

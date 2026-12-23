@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -21,6 +22,12 @@ public partial class MainViewModel : ViewModelBase
 
     [ObservableProperty]
     private bool _loginView = false;
+
+    [ObservableProperty]
+    private bool _registerView = false;
+
+    public RoleEnum[] GettedRoles { get; } = [RoleEnum.Buyer, RoleEnum.Seller];
+
     public MainViewModel()
     {
         CurrentView = new PrimaryViewModel(this);
@@ -32,6 +39,19 @@ public partial class MainViewModel : ViewModelBase
         CurrentView = new PrimaryViewModel(this);
     }
 
+    [RelayCommand]
+    public async Task GoToLoginAsync()
+    {
+        LoginView = true;
+        RegisterView = false;
+    }
+    [RelayCommand]
+    public async Task GoToRegisterAsync()
+    {
+        LoginView = false;
+        RegisterView = true;
+    }
+
     public async Task OpenProductForm(ProductUI product)
     {
         LoginView = true;
@@ -39,9 +59,10 @@ public partial class MainViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    public async Task CloseLoginView()
+    public async Task CloseLoginRegisterView()
     {
         LoginView = false;
+        RegisterView = false;
     }
     
 }

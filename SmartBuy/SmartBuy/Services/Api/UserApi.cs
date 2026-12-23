@@ -42,4 +42,16 @@ public class UserApi : IUserApi
             return ApiResult<UserDTO>.Fail($"Ошибка на сервере: {ex.Message}");
         }
     }
+
+    public async Task<ApiResult<bool>> RegisterAsync()
+    {
+        try
+        {
+            RequestSignUpDTO request = new(){};
+        }
+        catch (Exception ex)
+        {
+            
+        }
+    }
 }
