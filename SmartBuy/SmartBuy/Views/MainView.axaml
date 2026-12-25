@@ -44,7 +44,7 @@
                                 <Image Width="30" Source="/Assets/menu.png" />
                             <Button.Flyout>
                                 <MenuFlyout>
-                                    <MenuItem>
+                                    <MenuItem Command="{Binding OpenProfileViewCommand}">
                                         <MenuItem.Header>
                                             <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                                                 <Image Margin="0,0,15,0" VerticalAlignment="Center" Width="30" Source="/Assets/profile.png" />
@@ -110,10 +110,10 @@
                                 </Button.Styles>
                             </Button>
                         </Grid>
-                        <TextBox Margin="5" PlaceholderText="E-mail"/>
-                        <TextBox Margin="5" PlaceholderText="Пароль" />
+                        <TextBox Text="{Binding Email}" Margin="5" PlaceholderText="E-mail"/>
+                        <TextBox Text="{Binding Password}" Margin="5" PlaceholderText="Пароль" />
                         <StackPanel Margin="5,5,5,10" Orientation="Horizontal">
-                            <Button Background="#9E2E64" Foreground="White" Margin="0,0,3,0" Content="Войти">
+                            <Button Command="{Binding SignInCommand}" Background="#9E2E64" Foreground="White" Margin="0,0,3,0" Content="Войти">
                                 <Button.Styles>
                                     <Style Selector=":pointerover /template/ ContentPresenter">
                                         <Setter Property="Background" Value="#A54975" />
@@ -130,6 +130,7 @@
                                 </Button.Styles>
                             </Button>
                         </StackPanel>
+                        <TextBlock HorizontalAlignment="Center" Foreground="red" Text="{Binding Error}"/>
                     </StackPanel>
                     </Border>
                 </Grid>
@@ -154,23 +155,23 @@
 
                             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                                 <StackPanel Margin="10">
-                                    <TextBox Margin="5" PlaceholderText="Фамилия"/>
-                                    <TextBox Margin="5" PlaceholderText="Имя"/>
-                                    <TextBox Margin="5" PlaceholderText="Отчество"/>
-                                    <ComboBox Margin="5" ItemsSource="{Binding GettedRoles}" PlaceholderText="Ваша роль" HorizontalAlignment="Stretch">
+                                    <TextBox Text="{Binding Family}" MaxLength="150" Margin="5" PlaceholderText="Фамилия"/>
+                                    <TextBox Text="{Binding Name}" MaxLength="150" Margin="5" PlaceholderText="Имя"/>
+                                    <TextBox Text="{Binding Father}" MaxLength="150" Margin="5" PlaceholderText="Отчество"/>
+                                    <ComboBox Margin="5" SelectedItem="{Binding SelectedRole}" ItemsSource="{Binding GettedRoles}" PlaceholderText="Ваша роль" HorizontalAlignment="Stretch">
                                         <ComboBox.ItemTemplate>
                                             <DataTemplate>
                                                 <TextBlock Text="{Binding Converter={StaticResource PgNameConverter}}" />
                                             </DataTemplate>
                                         </ComboBox.ItemTemplate>
                                     </ComboBox>
-                                    <TextBox Margin="5" PlaceholderText="Телефон"/>
-                                    <TextBox Margin="5" PlaceholderText="Ваш E-mail"/>
-                                    <TextBox PasswordChar="*" Margin="5" PlaceholderText="Ваш пароль"/>
-                                    <TextBox PasswordChar="*" Margin="5" PlaceholderText="Подтвердите пароль" />
+                                    <TextBox Text="{Binding Phone}" MaxLength="11" Margin="5" PlaceholderText="Телефон"/>
+                                    <TextBox Text="{Binding Email}" MaxLength="150" Margin="5" PlaceholderText="Ваш E-mail"/>
+                                    <TextBox Text="{Binding Password}" PasswordChar="*" Margin="5" PlaceholderText="Ваш пароль"/>
+                                    <TextBox Text="{Binding PasswordConfirm}" PasswordChar="*" Margin="5" PlaceholderText="Подтвердите пароль" />
 
                                     <StackPanel Margin="5,5,5,10" Orientation="Horizontal">
-                                        <Button Background="#9E2E64" Foreground="White" Margin="0,0,3,0" Content="Зарегистрироваться">
+                                        <Button Command="{Binding SignUpCommand}" Background="#9E2E64" Foreground="White" Margin="0,0,3,0" Content="Зарегистрироваться">
                                             <Button.Styles>
                                                 <Style Selector=":pointerover /template/ ContentPresenter">
                                                     <Setter Property="Background" Value="#B53F78" />
@@ -187,9 +188,9 @@
                                             </Button.Styles>
                                         </Button>
                                     </StackPanel>
+                                    <TextBlock Text="{Binding Error}" Foreground="Red" HorizontalAlignment="Center" />
                                 </StackPanel>
                             </ScrollViewer>
-
                         </Grid>
                     </Border>
                 </Grid>

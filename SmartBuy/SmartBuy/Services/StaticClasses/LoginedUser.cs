@@ -1,20 +1,30 @@
 using System;
 using System.Threading.Tasks;
+using CommunityToolkit.Mvvm.ComponentModel;
+using SmartBuyShared.Enumerations;
 using SmartBuyShared.Models;
 
 namespace SmartBuy.Services.StaticClasses;
 
-public static class LoginedUser
+public partial class LoginedUser : ObservableObject
 {
-    public static UserDTO? CurrentUser { get; set; }
+    // Единая точка доступа вместо static-свойств
+    public static LoginedUser Instance { get; } = new();
 
-    public static bool IsLogined => CurrentUser != null;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsLogined))]
+    [NotifyPropertyChangedFor(nameof(IsBuyer))]
+    [NotifyPropertyChangedFor(nameof(IsSeller))]
+    [NotifyPropertyChangedFor(nameof(IsSupport))]
+    [NotifyPropertyChangedFor(nameof(IsAdmin))]
+    private UserDTO? _currentUser;
 
-    public static bool IsBuyer => CurrentUser?.Role == SmartBuyShared.Enumerations.RoleEnum.Buyer;
-    public static bool IsSeller => CurrentUser?.Role == SmartBuyShared.Enumerations.RoleEnum.Seller;
-    public static bool IsSupport => CurrentUser?.Role == SmartBuyShared.Enumerations.RoleEnum.Supporter;
-    public static bool IsAdmin => CurrentUser?.Role == SmartBuyShared.Enumerations.RoleEnum.Administrator;
+    public bool IsLogined => CurrentUser != null;
+    public bool IsBuyer => CurrentUser?.Role == RoleEnum.Buyer;
+    public bool IsSeller => CurrentUser?.Role == RoleEnum.Seller;
+    public bool IsSupport => CurrentUser?.Role == RoleEnum.Supporter;
+    public bool IsAdmin => CurrentUser?.Role == RoleEnum.Administrator;
 
-    public static async Task Login(UserDTO? user) => CurrentUser = user;
-    public static async Task LogOut() => CurrentUser = null;
+    public void Login(UserDTO? user) => CurrentUser = user;
+    public void LogOut() => CurrentUser = null;
 }

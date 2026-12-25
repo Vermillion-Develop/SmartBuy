@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:SmartBuy.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SmartBuy.Views.ProfileView"
+             x:DataType="vm:ProfileViewModel">
+             <ScrollViewer VerticalScrollBarVisibility="Visible">
+             <Grid ColumnDefinitions="50*, 50*" RowDefinitions="auto, *" Background="Yellow">
+              <Grid Background="blue" Grid.ColumnSpan="2" Grid.Row="0">
+                <StackPanel Background="Green">
+                  <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" Text="Общие данные" />
+                  <Grid Background="pink">
+                    <StackPanel HorizontalAlignment="Left">
+                      <Image MaxWidth="250" Source="/Assets/logo.png" HorizontalAlignment="Left" />
+                      <Button Content="Выбрать аватар" HorizontalAlignment="Center"  />
+                    </StackPanel>
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <Run Text="Имя" />
+                      <Run Text="Фамилия" />
+                    </TextBlock>
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                      <TextBlock Text="Баланс:" Margin="0,0,10,0" VerticalAlignment="Center" />
+                      <TextBlock Text="Тут биндинг цены" Margin="0,0,10,0" VerticalAlignment="Center" />
+                      <Button Margin="0,0,10,0" Content="Пополнить">
+                      </Button>
+                    </StackPanel>
+                  </Grid>
+                </StackPanel>
+              </Grid>
+
+              <Grid Grid.Row="1" Grid.ColumnSpan="2" RowDefinitions="auto, *">
+                <TextBlock Grid.Row="0" HorizontalAlignment="Center" Text="Недавние заказы" />
+                  <ListBox Grid.Row="1" ItemsSource="{Binding GettedOrders}">
+                     <ListBox.ItemsPanel>
+                          <ItemsPanelTemplate>
+                              <WrapPanel Orientation="Horizontal"/>
+                          </ItemsPanelTemplate>
+                      </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                      <DataTemplate>
+                        <StackPanel Orientation="Vertical">
+                          <Border Background="#2B2B2B" BorderThickness="1" Width="300" Height="350" BorderBrush="Black" CornerRadius="15" ClipToBounds="True">
+                            <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                              <Image Source="/Assets/korona.jpg" VerticalAlignment="Stretch" HorizontalAlignment="Left" ZIndex="-1"/>
+                              <Image Source="/Assets/korona.jpg" VerticalAlignment="Stretch" HorizontalAlignment="Right" ZIndex="-1"/>
+                              <Image Source="/Assets/korona.jpg" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" ZIndex="0"/>
+                              <StackPanel VerticalAlignment="Center"  Orientation="Vertical">
+                                <Border HorizontalAlignment="Center" ClipToBounds="True" CornerRadius="25" BorderThickness="1" Width="200">
+                                  <Image Source="/Assets/logo.png" />
+                                </Border>
+                                  <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="{Binding DateOrdered}" />
+                                  <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="{Binding DateStatusChanged}" />
+                                  <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="{Binding Home}" />
+                                </StackPanel>
+                                <Button CommandParameter="{Binding}" Foreground="White" Background="#601F3E" Content="Подробнее" Padding="0,10,0,10" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" HorizontalContentAlignment="Center">
+                                  <Button.Styles>
+                                      <Style Selector=":pointerover /template/ ContentPresenter">
+                                      <Setter Property="Background" Value="#7E234F" />
+                                      <Setter Property="Foreground" Value="White" />
+                                    </Style>
+                                  </Button.Styles>
+                                </Button>
+                              </Grid>
+                            </Border>
+                        </StackPanel>
+                      </DataTemplate>
+                    </ListBox.ItemTemplate>
+                  </ListBox>
+              </Grid>
+            </Grid>
+          </ScrollViewer>
+</UserControl>

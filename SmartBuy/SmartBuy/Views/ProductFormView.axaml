@@ -30,7 +30,7 @@
                      <Run Text=" руб."/>
                   </TextBlock>
                   <TextBlock TextWrapping="Wrap"  Margin="0,10,0,0" FontSize="18" Foreground="Black" Text="{Binding SelectedProduct.Description}"/>
-                  <Button HorizontalAlignment="Center" Background="Red" Margin="0,15,0,0" Content="В корзину"/>
+                  <Button Command="{Binding AddToCartCommand}" HorizontalAlignment="Center" Foreground="White" Background="Red" Margin="0,15,0,0" Content="В корзину"/>
                 </WrapPanel>
              </Grid>
 </UserControl>
