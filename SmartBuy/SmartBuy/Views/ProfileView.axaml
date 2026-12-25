@@ -7,31 +7,31 @@
              x:Class="SmartBuy.Views.ProfileView"
              x:DataType="vm:ProfileViewModel">
              <ScrollViewer VerticalScrollBarVisibility="Visible">
-             <Grid ColumnDefinitions="50*, 50*" RowDefinitions="auto, *" Background="Yellow">
-              <Grid Background="blue" Grid.ColumnSpan="2" Grid.Row="0">
-                <StackPanel Background="Green">
-                  <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" Text="Общие данные" />
-                  <Grid Background="pink">
+             <Grid ColumnDefinitions="50*, 50*" RowDefinitions="auto, *" Background="#45162D">
+              <Grid Grid.ColumnSpan="2" Grid.Row="0">
+                <StackPanel>
+                  <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" Padding="0,5,0,5"  Text="Общие данные" FontSize="20"  />
+                  <Grid Background="#2B2B2B">
                     <StackPanel HorizontalAlignment="Left">
                       <Image MaxWidth="250" Source="/Assets/logo.png" HorizontalAlignment="Left" />
-                      <Button Content="Выбрать аватар" HorizontalAlignment="Center"  />
+                      <Button Foreground="White" Background="#601F3E" Margin="0,5,0,10" Content="Выбрать аватар" HorizontalAlignment="Center"  />
                     </StackPanel>
-                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
-                      <Run Text="Имя" />
-                      <Run Text="Фамилия" />
+                    <TextBlock FontSize="18" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <Run Text="{Binding Usr.Name}" />
+                      <Run Text="{Binding Usr.SecondName}" />
                     </TextBlock>
                     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                      <TextBlock Text="Баланс:" Margin="0,0,10,0" VerticalAlignment="Center" />
-                      <TextBlock Text="Тут биндинг цены" Margin="0,0,10,0" VerticalAlignment="Center" />
-                      <Button Margin="0,0,10,0" Content="Пополнить">
+                      <TextBlock Foreground="White" Text="Баланс:" Margin="0,0,10,0" VerticalAlignment="Center" />
+                      <TextBlock Foreground="White" Text="Тут биндинг цены" Margin="0,0,10,0" VerticalAlignment="Center" />
+                      <Button Foreground="White" Margin="0,0,10,0" Background="#601F3E" Content="Пополнить">
                       </Button>
                     </StackPanel>
                   </Grid>
                 </StackPanel>
               </Grid>
 
-              <Grid Grid.Row="1" Grid.ColumnSpan="2" RowDefinitions="auto, *">
-                <TextBlock Grid.Row="0" HorizontalAlignment="Center" Text="Недавние заказы" />
+              <Grid Grid.Row="1" Grid.ColumnSpan="2" RowDefinitions="auto, *" Background="#3E3D3D">
+                <TextBlock Grid.Row="0" Padding="0,5,0,5" HorizontalAlignment="Center" Foreground="White" Text="Недавние заказы" FontSize="20" />
                   <ListBox Grid.Row="1" ItemsSource="{Binding GettedOrders}">
                      <ListBox.ItemsPanel>
                           <ItemsPanelTemplate>
@@ -41,7 +41,7 @@
                     <ListBox.ItemTemplate>
                       <DataTemplate>
                         <StackPanel Orientation="Vertical">
-                          <Border Background="#2B2B2B" BorderThickness="1" Width="300" Height="350" BorderBrush="Black" CornerRadius="15" ClipToBounds="True">
+                          <Border Background="#3E3D3D" BorderThickness="1" Width="300" Height="350" BorderBrush="Black" CornerRadius="15" ClipToBounds="True">
                             <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                               <Image Source="/Assets/korona.jpg" VerticalAlignment="Stretch" HorizontalAlignment="Left" ZIndex="-1"/>
                               <Image Source="/Assets/korona.jpg" VerticalAlignment="Stretch" HorizontalAlignment="Right" ZIndex="-1"/>
@@ -50,7 +50,9 @@
                                 <Border HorizontalAlignment="Center" ClipToBounds="True" CornerRadius="25" BorderThickness="1" Width="200">
                                   <Image Source="/Assets/logo.png" />
                                 </Border>
+                                  <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="Дата заказа:" />
                                   <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="{Binding DateOrdered}" />
+                                  <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="Дата изменения статуса:" />
                                   <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="{Binding DateStatusChanged}" />
                                   <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="{Binding Home}" />
                                 </StackPanel>
@@ -67,6 +69,13 @@
                         </StackPanel>
                       </DataTemplate>
                     </ListBox.ItemTemplate>
+                    <ListBox.Styles>
+                      <Style Selector="ListBoxItem">
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Margin" Value="10"/>
+                        <Setter Property="CornerRadius" Value="15"/>
+                      </Style>
+                        </ListBox.Styles>
                   </ListBox>
               </Grid>
             </Grid>

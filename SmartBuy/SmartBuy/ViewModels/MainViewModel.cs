@@ -86,7 +86,18 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     public async Task OpenProfileViewAsync()
     {
-        CurrentView = new ProfileViewModel(this);
+        if (!LoginedUser.Instance.IsLogined)
+        {
+            await ChangeVisibilityViewLoginAsync();
+            if (LoginedUser.Instance.IsLogined)
+            {
+                CurrentView = new ProfileViewModel(this);
+            }
+        }
+        else
+        {
+            CurrentView = new ProfileViewModel(this);
+        }
     }
 
     [RelayCommand]
