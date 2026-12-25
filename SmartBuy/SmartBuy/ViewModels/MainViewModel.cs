@@ -99,6 +99,22 @@ public partial class MainViewModel : ViewModelBase
             CurrentView = new ProfileViewModel(this);
         }
     }
+    [RelayCommand]
+    public async Task OpenCartAsync()
+    {
+        if (!LoginedUser.Instance.IsLogined)
+        {
+            await ChangeVisibilityViewLoginAsync();
+            if (LoginedUser.Instance.IsLogined)
+            {
+                CurrentView = new CartViewModel(this);
+            }
+        }
+        else
+        {
+            CurrentView = new CartViewModel(this);
+        }
+    }
 
     [RelayCommand]
     public async Task GoToLoginAsync()

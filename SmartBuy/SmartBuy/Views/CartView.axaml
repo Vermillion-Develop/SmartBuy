@@ -8,18 +8,27 @@
              x:DataType="vm:CartViewModel"
              >
              <Grid ColumnDefinitions="60*, 40*">
-                <ListBox Grid.Column="0" Background="Red">
+                <ListBox Grid.Column="0" ItemsSource="{Binding GettedProductsInCart}">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <StackPanel>
                                 <Grid>
-                                    <Border MaxWidth="200" ClipToBounds="True" CornerRadius="15">
-                                        <Image/>
+                                    <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#58FFC0CB" />
+                                    <Border HorizontalAlignment="Left" MaxWidth="200" ClipToBounds="True" CornerRadius="15">
+                                        <Image Source="/Assets/logo.png" />
                                     </Border>
+                                    <TextBlock HorizontalAlignment="Center" Text="{Binding Description}" />
+                                    <TextBlock HorizontalAlignment="Right" Text="{Binding ProductName}" />
                                 </Grid>
                             </StackPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
+                    <ListBox.Styles>
+                        <Style Selector="ListBoxItem">
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="Margin" Value="0" />
+                        </Style>
+                    </ListBox.Styles>
                 </ListBox>
              </Grid>
 </UserControl>

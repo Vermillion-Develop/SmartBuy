@@ -7,6 +7,7 @@ using MsBox.Avalonia;
 using SmartBuy.Services.Interfaces;
 using SmartBuyShared.Models;
 using SmartBuyShared.ModelsDTO;
+using SmartBuyShared.RequestsDTO;
 
 namespace SmartBuy.Services.Api;
 
@@ -80,6 +81,19 @@ public class ProductApi : IProductApi
         catch (Exception )
         {
             return null;
+        }
+    }
+
+    public async Task<ApiResult<List<ProductInCartDTO>>> GetUserCartAsync(int userId)
+    {
+        try
+        {
+           var response = await _httpClient.GetFromJsonAsync<ApiResult<List<ProductInCartDTO>>>($"api/Product/getCart?userId={userId}");
+           return response ?? ApiResult<List<ProductInCartDTO>>.Fail("Пустой ответ от сервера");
+        }
+        catch (Exception ex)
+        {
+            return ApiResult<List<ProductInCartDTO>>.Fail(ex.Message);
         }
     }
 }

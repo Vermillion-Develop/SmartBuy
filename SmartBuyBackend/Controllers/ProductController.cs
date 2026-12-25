@@ -1,10 +1,12 @@
 using System.Reflection;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
 using SmartBuyBackend.Data;
 using SmartBuyShared.Models;
 using SmartBuyShared.ModelsDTO;
+using SmartBuyShared.RequestsDTO;
 
 namespace SmartBuyBackend.Controllers
 {
@@ -83,6 +85,39 @@ namespace SmartBuyBackend.Controllers
                     ImagesProd = _context.ProductImages.Where(x => x.IdProduct == p.Id).ToList()
                 }).ToListAsync();
                 return Ok(list);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500);
+            }
+        }
+
+        [HttpGet("getCart")]
+        public async Task<ActionResult<ApiResult<List<ProductInCartDTO>>>> GetProductsInCart(int userId)
+        {
+            try
+            {
+                var list = await (from c in _context.ProductInCarts
+                                    join p in _context.Products on c.IdProduct equals p.Id
+                                    join s in _context.SecondCategories on p.SecondCategory equals s.Id
+                                    join m in _context.Users on p.Seller equals m.Id
+                                    where c.IdUser == userId select new ProductInCartDTO()
+                                    {
+                                        IdOrder = c.IdOrder,
+                                        IdProduct = c.IdProduct,
+                                        IdUser = c.IdUser,
+                                        Quantity = c.Quantity,
+                                        IsSelected = c.IsSelected,
+                                        TotalCost = c.TotalCost,
+                                        /////////////////////////
+                                        ProductName = p.Name,
+                                        ProductCost = p.Cost,
+                                        Description = p.Description,
+                                        IsAvailable = p.IsAvailable,
+                                        SecondCategoryName = s.Name,
+                                        SellerName = m.Name
+                                    }).ToListAsync();
+                                    return Ok(list);
             }
             catch (Exception ex)
             {

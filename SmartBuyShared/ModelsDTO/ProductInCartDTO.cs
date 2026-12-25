@@ -13,4 +13,8 @@ public class ProductInCartDTO
 
     public string? ProductName {get; set;}
     public decimal? ProductCost {get; set;}
+    public string? Description {get; set;}
+    public bool? IsAvailable {get; set;}
+    public string? SecondCategoryName {get; set;}
+    public string? SellerName {get; set;}
 }
