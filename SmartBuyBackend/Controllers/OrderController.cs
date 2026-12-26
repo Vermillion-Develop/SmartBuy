@@ -189,5 +189,48 @@ namespace SmartBuyBackend.Controllers
                 return StatusCode(500);
             }
         }
+
+        [HttpGet("getOrders")]
+        public async Task<ActionResult<ApiResult<List<OrderDTO>>>> GetOrders(int userId)
+        {
+            try
+            {
+                var list = await (from o in _context.Orders
+                join u in _context.Users on o.IdBuyer equals u.Id
+                join s in _context.Streets on o.IdStreet equals s.Id
+                join d in _context.Districts on s.IdDistrict equals d.Id
+                join t in _context.Towns on d.IdTown equals t.Id where o.IdBuyer == userId
+                select new OrderDTO()
+                {
+                    Id = o.Id,
+                    DateOrdered = o.DateOrdered,
+                    DateStatusChanged = o.DateStatusChanged,
+                    Delivery = o.Delivery,
+                    Home = o.Home,
+                    IdBuyer = o.IdBuyer,
+                    IdSeller = o.IdSeller == null? null : o.IdSeller,
+                    IdStreet = o.IdStreet,
+                    Payment = o.Payment,
+                    Status = o.Status,
+                    TotalCost = o.TotalCost,
+                    ProductQuantity = o.ProductQuantity,
+                    NameBuyer = u.Name,
+                    SecondNameBuyer = u.SecondName,
+                    FullAdress = new AdressDTO()
+                    {
+                        Id = s.Id,
+                        IdDistrict = s.IdDistrict,
+                        Name = s.Name,
+                        NameDistrict = d.Name,
+                        NameTown = t.Name
+                    }
+                }).ToListAsync();
+                return Ok(ApiResult<List<OrderDTO>>.Ok(list));
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500);
+            }
+        }
     }
 }

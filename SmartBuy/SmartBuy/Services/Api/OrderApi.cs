@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Net.Http.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using MsBox.Avalonia;
 using SmartBuy.Services.Interfaces;
@@ -124,6 +126,25 @@ public class OrderApi : IOrderApi
         {
             await MessageBoxManager.GetMessageBoxStandard("Ошибка", ex.Message, MsBox.Avalonia.Enums.ButtonEnum.Ok).ShowAsync();
             return new ApiResult<bool>(){IsSuccess = false, ErrorMessage  =  ex.Message};
+        }
+    }
+
+    public async Task<ApiResult<List<OrderDTO>>> GetOrdersAsync(int userId)
+    {
+        try
+        {
+            var options = new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true,
+                Converters = { new JsonStringEnumConverter() }
+            };
+
+            var response = await _httpClient.GetFromJsonAsync<ApiResult<List<OrderDTO>>>($"api/Order/getOrders?userId={userId}", options);
+            return response?? ApiResult<List<OrderDTO>>.Fail("Ответ от сервера был пуст");
+        }
+        catch (Exception ex)
+        {
+            return ApiResult<List<OrderDTO>>.Fail(ex.Message);
         }
     }
 

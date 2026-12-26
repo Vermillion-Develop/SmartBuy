@@ -13,4 +13,6 @@ public interface IProductApi
     Task<List<SecondCategoryDTO>?> GetSecondCategoriesAsync();
     Task<List<ProductDTO>?> GetAllProducts();
     Task<ApiResult<List<ProductInCartDTO>>> GetUserCartAsync(int userId);
+    Task<ApiResult<List<ProductInCartDTO>>> GetCartOrderAsync(int userId);
+    
 }

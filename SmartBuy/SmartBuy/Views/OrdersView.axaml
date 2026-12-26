@@ -3,21 +3,21 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:SmartBuy.ViewModels"
+             xmlns:local="using:SmartBuy.Services.HelpMethods"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SmartBuy.Views.OrdersView"
              x:DataType="vm:OrdersViewModel">
-             <Grid ColumnDefinitions="55*, 45*" Background="#242424" ColumnSpacing="25">
-
+             <UserControl.Resources>
+                <local:PgNameConverter x:Key="PgNameConverter"/>
+            </UserControl.Resources>
+        <Grid ColumnDefinitions="55*, 45*" Background="#242424" ColumnSpacing="25">
         <!-- ЛЕВАЯ КОЛОНКА: Список заказов -->
         <Grid Grid.Column="0" RowDefinitions="Auto, *">
             <TextBlock Grid.Row="0" Text="Мои заказы" FontSize="24" FontWeight="Bold" Foreground="White" Margin="0,0,0,15"/>
-
-            <ListBox Grid.Row="1"
-                  
-                     Background="Transparent">
+            <ListBox SelectedItem="{Binding SelectedOrder, Mode=TwoWay}" Grid.Row="1" ItemsSource="{Binding GettedOrders}" Background="Transparent">
                 <ListBox.Styles>
                     <Style Selector="ListBoxItem">
-                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Padding" Value="2"/>
                         <Setter Property="Margin" Value="0,0,0,12"/>
                         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                     </Style>
@@ -25,32 +25,30 @@
                         <Setter Property="Background" Value="Transparent"/>
                     </Style>
                     <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
-                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Background" Value="#A32C66"/>
                     </Style>
                     <!-- Подсветка рамки выбранного заказа -->
-                    <Style Selector="ListBoxItem:selected Border#OrderCard">
-                        <Setter Property="BorderBrush" Value="#A32C66"/>
-                        <Setter Property="BorderThickness" Value="2"/>
-                    </Style>
+                   
                 </ListBox.Styles>
 
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Border x:Name="OrderCard"
                                 Background="#3D1227" BorderBrush="#632242" BorderThickness="1"
-                                CornerRadius="12" Padding="18">
+                                CornerRadius="12" Padding="18"
+                                Cursor="hand">
                             <StackPanel Spacing="12">
 
                                 <!-- Номер заказа и бейдж статуса -->
                                 <Grid ColumnDefinitions="*, Auto">
                                     <TextBlock Grid.Column="0" FontSize="18" FontWeight="Bold" Foreground="White">
                                         <Run Text="Заказ №"/>
-                                        <Run />
+                                        <Run Text="{Binding Id}" />
                                     </TextBlock>
 
                                     <Border Grid.Column="1" Background="#2D0C1C" BorderBrush="#632242" BorderThickness="1"
                                             CornerRadius="6" Padding="10,4">
-                                        <TextBlock FontSize="13" FontWeight="SemiBold" Foreground="#E07A9F"/>
+                                        <TextBlock FontSize="13" Text="{Binding Status, Converter={StaticResource PgNameConverter}}"  FontWeight="SemiBold" Foreground="#E07A9F"/>
                                     </Border>
                                 </Grid>
 
@@ -59,27 +57,33 @@
                                 <!-- Даты и адрес -->
                                 <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto, Auto" ColumnSpacing="12" RowSpacing="6">
                                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Дата оформления:" FontSize="13" Foreground="#D4A5BC"/>
-                                    <TextBlock Grid.Row="0" Grid.Column="1"  FontSize="13" Foreground="White"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding DateOrdered}"  FontSize="13" Foreground="White"/>
 
                                     <TextBlock Grid.Row="1" Grid.Column="0" Text="Статус обновлен:" FontSize="13" Foreground="#D4A5BC"/>
-                                    <TextBlock Grid.Row="1" Grid.Column="1" FontSize="13" Foreground="White"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding DateStatusChanged}" FontSize="13" Foreground="White"/>
 
                                     <TextBlock Grid.Row="2" Grid.Column="0" Text="Адрес доставки:" FontSize="13" Foreground="#D4A5BC"/>
-                                    <TextBlock Grid.Row="2" Grid.Column="1"  FontSize="13" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="1" FontSize="13" Foreground="White" TextTrimming="CharacterEllipsis">
+                                      <Run Text="{Binding FullAdress.NameTown}" />
+                                      <Run Text="{Binding FullAdress.NameDistrict}" />
+                                      <Run Text="{Binding FullAdress.Name}" />
+                                    </TextBlock>
                                 </Grid>
 
                                 <!-- Нижняя строка: кол-во товаров и итоговая сумма -->
                                 <Grid ColumnDefinitions="*, Auto" Margin="0,4,0,0">
                                     <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="14" Foreground="#D4A5BC">
                                         <Run Text="Товаров: "/>
-                                        <Run  Foreground="White" FontWeight="SemiBold"/>
+                                        <Run Text="{Binding ProductQuantity}" Foreground="White" FontWeight="SemiBold"/>
                                         <Run Text=" шт."/>
                                     </TextBlock>
-
-                                    <TextBlock Grid.Column="1" FontSize="18" FontWeight="Bold" Foreground="White"
-                                               />
+                                    <TextBlock Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="14" Foreground="#D4A5BC">
+                                        <Run Text="Общая стоимость: "/>
+                                        <Run Text="{Binding TotalCost}" Foreground="White" FontWeight="SemiBold"/>
+                                        <Run Text=" р."/>
+                                    </TextBlock>
+                                    <TextBlock Grid.Column="1" FontSize="18" FontWeight="Bold" Foreground="White"/>
                                 </Grid>
-
                             </StackPanel>
                         </Border>
                     </DataTemplate>
@@ -97,7 +101,7 @@
                 <StackPanel Grid.Row="0" Spacing="4">
                     <TextBlock FontSize="20" FontWeight="Bold" Foreground="White">
                         <Run Text="Детали заказа №"/>
-                        <Run />
+                        <Run Text="{Binding SelectedOrder.Id}" />
                     </TextBlock>
                     <TextBlock Text="Выберите заказ слева, чтобы посмотреть его состав" FontSize="13" Foreground="#D4A5BC"/>
                 </StackPanel>
@@ -106,22 +110,25 @@
                 <Border Grid.Row="1" Background="#2D0C1C" BorderBrush="#541B37" BorderThickness="1" CornerRadius="10" Padding="14">
                     <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto, Auto" ColumnSpacing="12" RowSpacing="8">
                         <TextBlock Grid.Row="0" Grid.Column="0" Text="Получение:" FontSize="13" Foreground="#D4A5BC"/>
-                        <TextBlock Grid.Row="0" Grid.Column="1"  FontSize="13" FontWeight="SemiBold" Foreground="White"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedOrder.Delivery, Converter={StaticResource PgNameConverter}}"  FontSize="13" FontWeight="SemiBold" Foreground="White"/>
 
                         <TextBlock Grid.Row="1" Grid.Column="0" Text="Оплата:" FontSize="13" Foreground="#D4A5BC"/>
-                        <TextBlock Grid.Row="1" Grid.Column="1"  FontSize="13" FontWeight="SemiBold" Foreground="White"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedOrder.Payment, Converter={StaticResource PgNameConverter}}"  FontSize="13" FontWeight="SemiBold" Foreground="White"/>
 
                         <TextBlock Grid.Row="2" Grid.Column="0" Text="Адрес:" FontSize="13" Foreground="#D4A5BC"/>
-                        <TextBlock Grid.Row="2" Grid.Column="1"  FontSize="13" Foreground="White" TextWrapping="Wrap"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" FontSize="13" Foreground="White" TextWrapping="Wrap">
+                          <Run Text="{Binding SelectedOrder.FullAdress.NameTown}" />
+                          <Run Text="{Binding SelectedOrder.FullAdress.NameDistrict}" />
+                          <Run Text="{Binding SelectedOrder.FullAdress.Name}" />
+                        </TextBlock>
                     </Grid>
                 </Border>
 
                 <!-- Список товаров внутри выбранного заказа (product_in_cart по order_id) -->
                 <Grid Grid.Row="2" RowDefinitions="Auto, *" RowSpacing="10">
                     <TextBlock Grid.Row="0" Text="Состав заказа" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
-
                     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-                        <ItemsControl >
+                        <ItemsControl ItemsSource="{Binding ProductInOrder}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border Background="#2D0C1C" BorderBrush="#541B37" BorderThickness="1"
@@ -129,22 +136,25 @@
                                         <Grid ColumnDefinitions="50, *, Auto" ColumnSpacing="12">
                                             <!-- Картинка-заглушка -->
                                             <Border Grid.Column="0" Width="50" Height="50" CornerRadius="6" ClipToBounds="True" Background="#240816">
-                                                <Image Source="/Assets/logo.png" Stretch="UniformToFill"/>
+                                                <Image Source="{Binding ReadyImage}" Stretch="UniformToFill"/>
                                             </Border>
 
                                             <!-- Название и кол-во -->
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                                                 <TextBlock  FontSize="14" FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis"/>
                                                 <TextBlock FontSize="12" Foreground="#D4A5BC">
-                                                    <Run />
+                                                    <Run Text="{Binding ProductName}" />
                                                     <Run Text=" шт. × "/>
-                                                    <Run />
+                                                    <Run Text="{Binding Quantity}" />
                                                 </TextBlock>
                                             </StackPanel>
 
                                             <!-- Сумма по позиции -->
-                                            <TextBlock Grid.Column="2" VerticalAlignment="Center" FontSize="15" FontWeight="Bold" Foreground="White"
-                                                       />
+                                            <TextBlock Grid.Column="2" VerticalAlignment="Center" FontSize="15" FontWeight="Bold" Foreground="White">
+                                              <Run Text="Цена позиции:" />
+                                              <Run Text="{Binding TotalCost}" />
+                                              <Run Text="р." />
+                                            </TextBlock>
                                         </Grid>
                                     </Border>
                                 </DataTemplate>
@@ -159,7 +169,7 @@
 
                     <Grid ColumnDefinitions="*, Auto">
                         <TextBlock Grid.Column="0" Text="Итого по заказу:" FontSize="16" FontWeight="SemiBold" Foreground="#D4A5BC" VerticalAlignment="Center"/>
-                        <TextBlock Grid.Column="1"  FontSize="20" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Grid.Column="1" Text="{Binding SelectedOrder.TotalCost}" FontSize="20" FontWeight="Bold" Foreground="White"/>
                     </Grid>
 
                     <Button Content="Отменить заказ"

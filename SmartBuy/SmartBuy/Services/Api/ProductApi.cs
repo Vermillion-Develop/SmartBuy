@@ -96,4 +96,16 @@ public class ProductApi : IProductApi
             return ApiResult<List<ProductInCartDTO>>.Fail(ex.Message);
         }
     }
+    public async Task<ApiResult<List<ProductInCartDTO>>> GetCartOrderAsync(int userId)
+    {
+        try
+        {
+           var response = await _httpClient.GetFromJsonAsync<ApiResult<List<ProductInCartDTO>>>($"api/Product/getCartOrder?userId={userId}");
+           return response ?? ApiResult<List<ProductInCartDTO>>.Fail("Пустой ответ от сервера");
+        }
+        catch (Exception ex)
+        {
+            return ApiResult<List<ProductInCartDTO>>.Fail(ex.Message);
+        }
+    }
 }

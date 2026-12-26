@@ -198,5 +198,11 @@ public partial class MainViewModel : ViewModelBase
             return; 
         }
     }
+
+    [RelayCommand]
+    public async Task OpenOrderView()
+    {
+        CurrentView = new OrdersViewModel(this);
+    }
     
 }
