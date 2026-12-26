@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -19,43 +20,28 @@ public partial class CartViewModel : ViewModelBase
     private MainViewModel _mainView;
     private IProductApi _productApi;
     private IOrderApi _orderApi;
-    public ObservableCollection<ProductInCartUI> GettedProductsInCart {get;} = new()
-    {
-        new ProductInCartUI()
-        {
-            Description = "123",
-            ProductName =  "Название ебать"
-        },
-        new ProductInCartUI()
-        {
-            Description = "123",
-            ProductName =  "Название ебать1"
-        },
-        new ProductInCartUI()
-        {
-            Description = "123",
-            ProductName =  "Название ебать2"
-        },
-        new ProductInCartUI()
-        {
-            Description = "123",
-            ProductName =  "Название ебать3"
-        },
-        new ProductInCartUI()
-        {
-            Description = "123",
-            ProductName =  "Название ебать4"
-        },
-    };
-
+    public ObservableCollection<ProductInCartUI> GettedProductsInCart {get;} = new();
     public ObservableCollection<AdressDTO> GettedAdresses {get;} = new();
     public TypePaymentEnum[] GettedTypePayments {get;} = [TypePaymentEnum.PaymentLater, TypePaymentEnum.PaymentRight];
+    public TypeDeliveryEnum[] GetTypeDeliveries {get;} = [TypeDeliveryEnum.Yourself, TypeDeliveryEnum.Deliver];
 
+    [ObservableProperty]
+    private TypePaymentEnum? _selectedPaymentType;
+
+    [ObservableProperty]
+    private TypeDeliveryEnum? _selectedDeliveryType;
+   
     [ObservableProperty]
     private string? _error;
 
     [ObservableProperty]
     private decimal? _totalCost;
+
+    [ObservableProperty]
+    private AdressDTO? _selectedAdress;
+
+    [ObservableProperty]
+    private decimal? _totalQuantity;
 
     [ObservableProperty]
     private ObservableCollection<ProductDTO>? _products;
@@ -71,7 +57,7 @@ public partial class CartViewModel : ViewModelBase
         _ = GetCartAsync();  
     }
 
-    public async Task GetAdressesAsync()
+    public async Task GetAdressesAsync() // Получение адресов
     {
         try
         {
@@ -96,7 +82,7 @@ public partial class CartViewModel : ViewModelBase
         }
     }
 
-    public async Task GetCartAsync()
+    public async Task GetCartAsync() // Получение товара в корзине
     {
         try
         {
@@ -128,9 +114,11 @@ public partial class CartViewModel : ViewModelBase
                 });
             }
             TotalCost = 0;
+            TotalQuantity = 0;
             foreach(var item in GettedProductsInCart)
             {
                 TotalCost += item.TotalCost;
+                TotalQuantity += item.Quantity;
             }
         }
         catch(Exception ex)
@@ -143,10 +131,36 @@ public partial class CartViewModel : ViewModelBase
     [RelayCommand]
     public async Task ConfirmTheOrderAsync()
     {
-        //Оформление заказа
+        List<int> idProds = new();
+        idProds.Clear();
+        foreach(var item in GettedProductsInCart)
+        {
+            idProds.Add(item.Id);
+        }
+        if(SelectedAdress == null || SelectedDeliveryType is null || SelectedPaymentType is null || TotalCost == null || TotalQuantity == null)
+        {
+            Error = "Заполните реквизиты перед заказом";
+            return;
+        }
+        else if (idProds.Count < 1)
+        {
+            Error = "Корзина пуста";
+            return;
+        }
+        string fullAdress = SelectedAdress.NameTown + " " + SelectedAdress.NameDistrict + " " + SelectedAdress.Name;
+        var result = await _orderApi.MakeOrderAsync((TypeDeliveryEnum)SelectedDeliveryType, 
+        LoginedUser.Instance.CurrentUser.Id, null, (TypePaymentEnum)SelectedPaymentType,
+        (int)TotalQuantity, (decimal)TotalCost, fullAdress, SelectedAdress.Id, idProds);
+        if (!result.IsSuccess)
+        {
+            Error = "Ошибка при оформлении заказа";
+            await MessageBoxManager.GetMessageBoxStandard("Ошибка", Error, MsBox.Avalonia.Enums.ButtonEnum.Ok).ShowAsync();
+            return;
+        }
+        await _mainView.OpenProfileViewAsync();
     }
 
-    [RelayCommand]
+    [RelayCommand] // Метод инкремента товара
     public async Task AddQuantity(ProductInCartUI selected)
     {
         if(selected.Quantity == 99)
@@ -156,13 +170,15 @@ public partial class CartViewModel : ViewModelBase
         selected.Quantity++;
         var res = await _orderApi.IncrementProductAsync(selected.Id, selected.IdProduct);
         TotalCost = 0;
+        TotalQuantity = 0;
         foreach(var item in GettedProductsInCart)
         {
             TotalCost += item.TotalCost;
+            TotalQuantity += item.Quantity;
         }
     }
 
-    [RelayCommand]
+    [RelayCommand] // Метод декремента товара
     public async Task MinusQuantity(ProductInCartUI selected)
     {
         if(selected.Quantity == 1)
@@ -172,9 +188,36 @@ public partial class CartViewModel : ViewModelBase
         selected.Quantity--;
         var res = await _orderApi.DicrementProductAsync(selected.Id, selected.IdProduct);
         TotalCost = 0;
+        TotalQuantity = 0;
         foreach(var item in GettedProductsInCart)
         {
             TotalCost += item.TotalCost;
+            TotalQuantity += item.Quantity;
         }
     }
+
+    [RelayCommand]// Удаление товара
+    public async Task DeleteProductAsync(ProductInCartUI selected)
+    {
+        if (selected == null) return;
+
+        var res = await _orderApi.DeleteProductFromCartAsync(selected.Id, selected.IdProduct);
+        if (res.IsSuccess)
+        {
+            GettedProductsInCart.Remove(selected);
+            TotalCost = 0;
+            TotalQuantity = 0;
+            foreach(var item in GettedProductsInCart)
+            {
+                TotalCost += item.TotalCost;
+                TotalQuantity += item.Quantity;
+            }
+        }
+        else
+        {
+            Error = res.ErrorMessage;
+        }
+    }
+
+    
 }

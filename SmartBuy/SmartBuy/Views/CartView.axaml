@@ -18,14 +18,13 @@
         <Grid Grid.Column="0" RowDefinitions="Auto, *">
             <TextBlock Grid.Row="0" Text="Корзина" Foreground="white" FontSize="24" FontWeight="Bold" Margin="0,0,0,15"/>
             
-            <ListBox Grid.Row="1" ItemsSource="{Binding GettedProductsInCart}" Background="Transparent">
+            <ListBox Grid.Row="1" ItemsSource="{Binding GettedProductsInCart, Mode=TwoWay}" Background="Transparent">
                 <ListBox.Styles>
                     <Style Selector="ListBoxItem">
                         <Setter Property="Padding" Value="0"/>
                         <Setter Property="Margin" Value="0,0,0,12"/>
                         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                     </Style>
-                    <!-- Убираем стандартную подсветку при наведении/выделении элемента списка -->
                     <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
                         <Setter Property="Background" Value="Transparent"/>
                     </Style>
@@ -65,7 +64,7 @@
                                 </StackPanel>
 
                                 <!-- 5. Кнопка удаления (крестик) -->
-                                <Button Grid.Column="4" Content="X" Foreground="Red" VerticalAlignment="Top" Background="Transparent" Padding="6"/>
+                                <Button CommandParameter="{Binding}" Command="{Binding $parent[ListBox].DataContext.DeleteProductCommand}" Grid.Column="4" Content="X" Foreground="Red" VerticalAlignment="Top" Background="Transparent" Padding="6"/>
                             </Grid>
                         </Border>
                     </DataTemplate>
@@ -81,7 +80,7 @@
                 <!-- Адрес доставки -->
                 <StackPanel Spacing="6">
                     <TextBlock Text="Адрес доставки" FontWeight="SemiBold" FontSize="14"/>
-                    <ComboBox HorizontalAlignment="Stretch" SelectedIndex="0" ItemsSource="{Binding GettedAdresses}">
+                    <ComboBox HorizontalAlignment="Stretch" SelectedIndex="0" ItemsSource="{Binding GettedAdresses}" SelectedItem="{Binding SelectedAdress}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
@@ -104,7 +103,15 @@
                 <!-- Способ оплаты -->
                 <StackPanel Spacing="6">
                     <TextBlock Text="Способ оплаты" FontWeight="SemiBold" FontSize="14"/>
-                    <ComboBox HorizontalAlignment="Stretch" SelectedIndex="0" ItemsSource="{Binding GettedTypePayments}">
+                    <ComboBox HorizontalAlignment="Stretch" SelectedIndex="0" SelectedItem="{Binding SelectedPaymentType}" ItemsSource="{Binding GettedTypePayments}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource PgNameConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="Способ получения" FontWeight="SemiBold" FontSize="14"/>
+                    <ComboBox HorizontalAlignment="Stretch" SelectedIndex="0" SelectedItem="{Binding SelectedDeliveryType}" ItemsSource="{Binding GetTypeDeliveries}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Converter={StaticResource PgNameConverter}}" />
@@ -116,17 +123,19 @@
                 <Separator Background="#E0E0E0" Height="1" Margin="0,4"/>
 
                 <!-- Итоговые суммы -->
-                <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto" RowSpacing="8">
+                <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto, Auto" RowSpacing="8">
 
                     <TextBlock Grid.Row="1" Grid.Column="0" Text="Доставка:" Foreground="Gray"/>
                     <TextBlock Grid.Row="1" Grid.Column="1" Text="Бесплатно" Foreground="Green"/>
-
+                    
                     <TextBlock Grid.Row="2" Grid.Column="0" Text="Итого к оплате:" FontSize="18" FontWeight="Bold" Margin="0,6,0,0"/>
                     <TextBlock Grid.Row="2" Grid.Column="1"  FontWeight="Bold" Margin="0,6,0,0" Text="{Binding TotalCost}" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding  Error}" Foreground="Red"/>
                 </Grid>
+                
 
                 <!-- Кнопка оформления -->
-                <Button Content="Оформить заказ" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="12" FontSize="16" FontWeight="SemiBold" CornerRadius="8" Background="#9E2E64" Foreground="White">
+                <Button Command="{Binding ConfirmTheOrderCommand}" Content="Оформить заказ" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="12" FontSize="16" FontWeight="SemiBold" CornerRadius="8" Background="#9E2E64" Foreground="White">
                     <Button.Styles>
                         <Style Selector=":pointerover /template/ ContentPresenter">
                             <Setter Property="Background" Value="#A54975" />

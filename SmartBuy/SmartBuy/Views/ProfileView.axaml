@@ -6,78 +6,137 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SmartBuy.Views.ProfileView"
              x:DataType="vm:ProfileViewModel">
-             <ScrollViewer VerticalScrollBarVisibility="Visible">
-             <Grid ColumnDefinitions="50*, 50*" RowDefinitions="auto, *" Background="#45162D">
-              <Grid Grid.ColumnSpan="2" Grid.Row="0">
-                <StackPanel>
-                  <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" Padding="0,5,0,5"  Text="Общие данные" FontSize="20"  />
-                  <Grid Background="#2B2B2B">
-                    <StackPanel HorizontalAlignment="Left">
-                      <Image MaxWidth="250" Source="/Assets/logo.png" HorizontalAlignment="Left" />
-                      <Button Foreground="White" Background="#601F3E" Margin="0,5,0,10" Content="Выбрать аватар" HorizontalAlignment="Center"  />
-                    </StackPanel>
-                    <TextBlock FontSize="18" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center">
-                      <Run Text="{Binding Usr.Name}" />
-                      <Run Text="{Binding Usr.SecondName}" />
-                    </TextBlock>
-                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                      <TextBlock Foreground="White" Text="Баланс:" Margin="0,0,10,0" VerticalAlignment="Center" />
-                      <TextBlock Foreground="White" Text="Тут биндинг цены" Margin="0,0,10,0" VerticalAlignment="Center" />
-                      <Button Foreground="White" Margin="0,0,10,0" Background="#601F3E" Content="Пополнить">
-                      </Button>
-                    </StackPanel>
-                  </Grid>
-                </StackPanel>
-              </Grid>
+               <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Background="#242424">
+        <StackPanel Margin="25,20" Spacing="25">
 
-              <Grid Grid.Row="1" Grid.ColumnSpan="2" RowDefinitions="auto, *" Background="#3E3D3D">
-                <TextBlock Grid.Row="0" Padding="0,5,0,5" HorizontalAlignment="Center" Foreground="White" Text="Недавние заказы" FontSize="20" />
-                  <ListBox Grid.Row="1" ItemsSource="{Binding GettedOrders}">
-                     <ListBox.ItemsPanel>
-                          <ItemsPanelTemplate>
-                              <WrapPanel Orientation="Horizontal"/>
-                          </ItemsPanelTemplate>
-                      </ListBox.ItemsPanel>
-                    <ListBox.ItemTemplate>
-                      <DataTemplate>
-                        <StackPanel Orientation="Vertical">
-                          <Border Background="#3E3D3D" BorderThickness="1" Width="300" Height="350" BorderBrush="Black" CornerRadius="15" ClipToBounds="True">
-                            <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                              <Image Source="/Assets/korona.jpg" VerticalAlignment="Stretch" HorizontalAlignment="Left" ZIndex="-1"/>
-                              <Image Source="/Assets/korona.jpg" VerticalAlignment="Stretch" HorizontalAlignment="Right" ZIndex="-1"/>
-                              <Image Source="/Assets/korona.jpg" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" ZIndex="0"/>
-                              <StackPanel VerticalAlignment="Center"  Orientation="Vertical">
-                                <Border HorizontalAlignment="Center" ClipToBounds="True" CornerRadius="25" BorderThickness="1" Width="200">
-                                  <Image Source="/Assets/logo.png" />
-                                </Border>
-                                  <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="Дата заказа:" />
-                                  <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="{Binding DateOrdered}" />
-                                  <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="Дата изменения статуса:" />
-                                  <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="{Binding DateStatusChanged}" />
-                                  <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Text="{Binding Home}" />
-                                </StackPanel>
-                                <Button CommandParameter="{Binding}" Foreground="White" Background="#601F3E" Content="Подробнее" Padding="0,10,0,10" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" HorizontalContentAlignment="Center">
-                                  <Button.Styles>
-                                      <Style Selector=":pointerover /template/ ContentPresenter">
-                                      <Setter Property="Background" Value="#7E234F" />
-                                      <Setter Property="Foreground" Value="White" />
-                                    </Style>
-                                  </Button.Styles>
-                                </Button>
-                              </Grid>
-                            </Border>
-                        </StackPanel>
-                      </DataTemplate>
-                    </ListBox.ItemTemplate>
+            <!-- ЗАГОЛОВОК СТРАНИЦЫ -->
+            <TextBlock Text="Профиль покупателя" FontSize="24" FontWeight="Bold" Foreground="White"/>
+
+            <!-- ВЕРХНИЙ БЛОК: Аватар и контактные данные -->
+            <Border Background="#3D1227" BorderBrush="#632242" BorderThickness="1" CornerRadius="12" Padding="24">
+                <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="25">
+                    
+                    <!-- 1. Аватар и кнопка смены -->
+                    <StackPanel Grid.Column="0" Spacing="12" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Border Width="110" Height="110" CornerRadius="55" ClipToBounds="True"
+                                BorderBrush="#A32C66" BorderThickness="2" Background="#2B0B1B">
+                            <Image Source="/Assets/logo.png" Stretch="UniformToFill"/>
+                        </Border>
+                        <Button Content="Выбрать аватар"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Padding="12,8" FontSize="13" FontWeight="SemiBold" CornerRadius="8"
+                                Background="#A32C66" Foreground="White"/>
+                    </StackPanel>
+
+                    <!-- 2. ФИО и контактные данные -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="12">
+                        <TextBlock FontSize="24" FontWeight="Bold" Foreground="White">
+                            <Run Text="{Binding Usr.Name}"/>
+                            <Run Text=" "/>
+                            <Run Text="{Binding Usr.SecondName}"/>
+                        </TextBlock>
+
+                        <Separator Background="#541B37" Height="1"/>
+
+                        <!-- Контакты (подставь свои поля из Usr, если называются иначе) -->
+                        <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto" ColumnSpacing="15" RowSpacing="8">
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Электронная почта:" FontSize="14" Foreground="#D4A5BC"/>
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Usr.Email}" FontSize="14" FontWeight="SemiBold" Foreground="White"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Телефон:" FontSize="14" Foreground="#D4A5BC"/>
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Usr.Phone}" FontSize="14" FontWeight="SemiBold" Foreground="White"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- 3. Кнопка выхода из аккаунта (опционально) -->
+                    <Button Grid.Column="2" Content="Выйти" VerticalAlignment="Top"
+                            Padding="16,8" FontSize="13" FontWeight="SemiBold" CornerRadius="8"
+                            Background="#2D0C1C" BorderBrush="#632242" BorderThickness="1" Foreground="#E6C8D6"/>
+                </Grid>
+            </Border>
+
+            <!-- НИЖНИЙ БЛОК: Недавние заказы -->
+            <StackPanel Spacing="15">
+                <TextBlock Text="Недавние заказы" FontSize="20" FontWeight="Bold" Foreground="White"/>
+
+                <ListBox ItemsSource="{Binding GettedOrders}" Background="Transparent">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+
                     <ListBox.Styles>
-                      <Style Selector="ListBoxItem">
-                        <Setter Property="Padding" Value="0"/>
-                        <Setter Property="Margin" Value="10"/>
-                        <Setter Property="CornerRadius" Value="15"/>
-                      </Style>
-                        </ListBox.Styles>
-                  </ListBox>
-              </Grid>
-            </Grid>
-          </ScrollViewer>
+                        <Style Selector="ListBoxItem">
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Margin" Value="0,0,16,16"/>
+                        </Style>
+                        <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="Transparent"/>
+                        </Style>
+                        <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                            <Setter Property="Background" Value="Transparent"/>
+                        </Style>
+                    </ListBox.Styles>
+
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#3D1227" BorderBrush="#632242" BorderThickness="1"
+                                    Width="290" CornerRadius="12" Padding="16">
+                                <StackPanel Spacing="12">
+                                    <!-- Шапка карточки заказа -->
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <TextBlock Grid.Column="0" FontSize="16" FontWeight="Bold" Foreground="White">
+                                            <Run Text="Заказ №"/>
+                                            <Run Text="{Binding Id}"/>
+                                        </TextBlock>
+                                        <Border Grid.Column="1" Background="#2D0C1C" BorderBrush="#541B37" BorderThickness="1"
+                                                CornerRadius="6" Padding="8,3">
+                                            <TextBlock Text="{Binding Status}" FontSize="12" Foreground="#E07A9F" FontWeight="SemiBold"/>
+                                        </Border>
+                                    </Grid>
+
+                                    <!-- Картинка-заглушка -->
+                                    <Border Height="110" CornerRadius="8" ClipToBounds="True" Background="#2B0B1B">
+                                        <Image Source="/Assets/logo.png" Stretch="Uniform"/>
+                                    </Border>
+
+                                    <!-- Детали заказа -->
+                                    <StackPanel Spacing="6">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="Оформлен:" FontSize="13" Foreground="#D4A5BC"/>
+                                            <TextBlock Text="{Binding DateOrdered, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" FontSize="13" Foreground="White"/>
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="Обновлен:" FontSize="13" Foreground="#D4A5BC"/>
+                                            <TextBlock Text="{Binding DateStatusChanged, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" FontSize="13" Foreground="White"/>
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="Адрес:" FontSize="13" Foreground="#D4A5BC"/>
+                                            <TextBlock Text="{Binding Home}" FontSize="13" Foreground="White" TextTrimming="CharacterEllipsis" MaxWidth="190"/>
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                                            <TextBlock Text="Сумма:" FontSize="15" FontWeight="SemiBold" Foreground="#D4A5BC"/>
+                                            <TextBlock Text="{Binding TotalCost, StringFormat='{}{0:N0} ₽'}" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- Кнопка "Подробнее" -->
+                                    <Button Content="Подробнее"
+                                            CommandParameter="{Binding}"
+                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                            Padding="10" FontSize="14" FontWeight="SemiBold" CornerRadius="8"
+                                            Background="#A32C66" Foreground="White"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>

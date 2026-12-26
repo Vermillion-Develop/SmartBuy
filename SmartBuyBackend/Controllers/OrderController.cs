@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SmartBuyBackend.Data;
+using SmartBuyShared.Enumerations;
 using SmartBuyShared.Models;
 using SmartBuyShared.RequestsDTO;
 
@@ -46,8 +47,8 @@ namespace SmartBuyBackend.Controllers
         {
             using var transaction = await _context.Database.BeginTransactionAsync();
             try
-            {   var existedProd = await _context.ProductInCarts.Where(x => x.IdProduct == request.IdProduct && x.IdUser == request.IdUser).FirstOrDefaultAsync();
-                if(existedProd  != null)
+            {   var existedProd = await _context.ProductInCarts.Where(x => x.IdProduct == request.IdProduct && x.IdUser == request.IdUser && x.IdOrder == null).FirstOrDefaultAsync();
+                if(existedProd != null)
                 {
                     existedProd.Quantity += request.Quantity;
                     await _context.SaveChangesAsync();
@@ -115,6 +116,74 @@ namespace SmartBuyBackend.Controllers
                 return StatusCode(200);
             }
             catch (Exception)
+            {
+                await transaction.RollbackAsync();
+                return StatusCode(500);
+            }
+        }
+
+        [HttpPost("deleteProdFromCart")]
+        public async Task<ActionResult> DeleteProductFromCart([FromBody] RequestChangeQuantity request)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                var existedCartProd = await _context.ProductInCarts.Where(x => x.Id == request.IdCart && x.IdProduct == request.IdProduct && x.IdOrder == null).FirstOrDefaultAsync();
+                if(existedCartProd == null)
+                {
+                    return NotFound();
+                }
+                _context.ProductInCarts.Remove(existedCartProd);
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return StatusCode(200);
+            }
+            catch (Exception)
+            {
+                await transaction.RollbackAsync();
+                return StatusCode(500);
+            }
+        }
+
+        [HttpPost("makeOrder")]
+        public async Task<ActionResult> MakeOrder([FromBody] RequestMakeOrderDTO request)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                Order newOrder = new()
+                {
+                    DateOrdered = DateTime.UtcNow,
+                    DateStatusChanged = DateTime.UtcNow,
+                    Delivery = request.Delivery,
+                    IdBuyer = request.IdBuyer,
+                    IdSeller = request.IdSeller,
+                    Payment = request.Payment,
+                    ProductQuantity = request.ProductQuantity,
+                    TotalCost = request.TotalCost,
+                    Status = OrderStatusEnum.Accepted,
+                    Home = request.Home,
+                    IdStreet = request.IdStreet
+                };
+
+                await _context.Orders.AddAsync(newOrder);
+                await _context.SaveChangesAsync();
+
+                for(int i = 0; i < request.Products.Count(); i++)
+                {
+                    var existedProd = await _context.ProductInCarts.Where(x => x.Id == request.Products[i] && x.IdUser == request.IdBuyer).FirstOrDefaultAsync();
+                    if(existedProd == null)
+                    {
+                        return NotFound();
+                    }
+                    existedProd.IdOrder = newOrder.Id;
+                }
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return StatusCode(200);
+
+            }
+            catch (Exception ex)
             {
                 await transaction.RollbackAsync();
                 return StatusCode(500);

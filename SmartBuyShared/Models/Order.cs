@@ -14,7 +14,7 @@ public class Order
     public decimal? TotalCost { get; set; }
     public int? ProductQuantity { get; set; }
     public TypeDeliveryEnum Delivery { get; set; }
-    public PaymentSystemEnum Payment { get; set; }
+    public TypePaymentEnum Payment { get; set; }
     public string? Home { get; set; }
     public int? IdStreet { get; set; }
 }

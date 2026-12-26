@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
+using MsBox.Avalonia;
 using SmartBuy.Services.Interfaces;
+using SmartBuyShared.Enumerations;
 using SmartBuyShared.Models;
 using SmartBuyShared.RequestsDTO;
 
@@ -82,6 +84,45 @@ public class OrderApi : IOrderApi
         }
         catch (Exception ex)
         {
+            return new ApiResult<bool>(){IsSuccess = false, ErrorMessage  =  ex.Message};
+        }
+    }
+    public async Task<ApiResult<bool>> DeleteProductFromCartAsync(int idCart, int idProd)
+    {
+        try
+        {
+            RequestChangeQuantity request = new(){IdCart = idCart, IdProduct = idProd};
+            var response = await _httpClient.PostAsJsonAsync("api/Order/deleteProdFromCart", request);
+            if (response.IsSuccessStatusCode)
+            {
+                return new ApiResult<bool>(){IsSuccess = true};
+            }
+            return new ApiResult<bool>(){IsSuccess = false, ErrorMessage = "Ошибка при удалении из корзины"};
+        }
+        catch (Exception ex)
+        {
+            return new ApiResult<bool>(){IsSuccess = false, ErrorMessage  =  ex.Message};
+        }
+    }
+
+    public async Task<ApiResult<bool>> MakeOrderAsync(TypeDeliveryEnum selectedDelivery, int buyer, int? seller, 
+    TypePaymentEnum selectedPayment, int quantityProd, decimal totalCost, string home, int idStreet, List<int> prods)
+    {
+        try
+        {
+            RequestMakeOrderDTO request = new(){Delivery = selectedDelivery, IdBuyer = buyer, IdSeller = seller, 
+            Payment = selectedPayment, ProductQuantity = quantityProd, TotalCost = totalCost, Home = home, IdStreet = idStreet, Products = prods};
+            var response = await _httpClient.PostAsJsonAsync("api/Order/makeOrder", request);
+            if (response.IsSuccessStatusCode)
+            {
+                return new ApiResult<bool>(){IsSuccess = true};
+            }
+            await MessageBoxManager.GetMessageBoxStandard("Ошибка", "Ошибка при создании заказа", MsBox.Avalonia.Enums.ButtonEnum.Ok).ShowAsync();
+            return new ApiResult<bool>(){IsSuccess = false, ErrorMessage = "Ошибка при создании заказа"};
+        }
+        catch (Exception ex)
+        {
+            await MessageBoxManager.GetMessageBoxStandard("Ошибка", ex.Message, MsBox.Avalonia.Enums.ButtonEnum.Ok).ShowAsync();
             return new ApiResult<bool>(){IsSuccess = false, ErrorMessage  =  ex.Message};
         }
     }
