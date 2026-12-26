@@ -50,7 +50,8 @@ public class AppDataContext : DbContext
         modelBuilder.Entity<User>().ToTable("users");
         modelBuilder.Entity<Order>().ToTable("orders");
         modelBuilder.Entity<CommentsAboutProduct>().ToTable("comment_product").HasKey(ap => new {ap.IdComment, ap.IdProduct, ap.IdUser});
-        modelBuilder.Entity<ProductInCart>().ToTable("product_in_cart").HasKey(ap => new {ap.IdOrder, ap.IdProduct, ap.IdUser});
+        modelBuilder.Entity<ProductInCart>().ToTable("product_in_cart").HasKey(ap => ap.Id);
+
         modelBuilder.Entity<CardsUser>().ToTable("cards_user");
 
         modelBuilder.HasPostgresEnum<CommentStatusEnum>("comment_status");

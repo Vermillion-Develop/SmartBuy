@@ -1,0 +1,124 @@
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using SmartBuyBackend.Data;
+using SmartBuyShared.Models;
+using SmartBuyShared.RequestsDTO;
+
+namespace SmartBuyBackend.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class OrderController : Controller
+    {
+        private AppDataContext _context;
+        public OrderController(AppDataContext dbContext)
+        {
+            _context = dbContext;
+        }
+
+        [HttpGet("getAdresses")]
+        public async Task <ActionResult<ApiResult<List<AdressDTO>>>> GetAdresses()
+        {
+            try
+            {
+                var list = await (from s in _context.Streets
+                join d in _context.Districts on s.IdDistrict equals d.Id
+                join t in _context.Towns on d.IdTown equals t.Id select new AdressDTO()
+                {
+                    Id = s.Id,
+                    Name = s.Name,
+                    IdDistrict = d.Id,
+                    /////////////////
+                    NameDistrict = d.Name,
+                    NameTown = t.Name
+                }).ToListAsync();
+               return Ok(ApiResult<List<AdressDTO>>.Ok(list));
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500);
+            }
+        }
+
+        [HttpPost("addProdToCart")]
+        public async Task<ActionResult> AddProductToCart([FromBody] RequestAddProductToCartDTO request)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {   var existedProd = await _context.ProductInCarts.Where(x => x.IdProduct == request.IdProduct && x.IdUser == request.IdUser).FirstOrDefaultAsync();
+                if(existedProd  != null)
+                {
+                    existedProd.Quantity += request.Quantity;
+                    await _context.SaveChangesAsync();
+                    await transaction.CommitAsync();
+                    return StatusCode(200);
+                }
+
+                ProductInCart newProdInCart = new()
+                {
+                    IdOrder = null,
+                    IdProduct = request.IdProduct,
+                    IdUser = request.IdUser,
+                    IsSelected = true,
+                    Quantity = request.Quantity,
+                    TotalCost = request.TotalCost
+                };
+                await _context.ProductInCarts.AddAsync(newProdInCart);
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return StatusCode(200);
+            }
+            catch (Exception)
+            {
+                await transaction.RollbackAsync();
+                return StatusCode(500);
+            }
+        }
+
+        [HttpPost("incrementProd")]
+        public async Task<ActionResult> IncrementProduct([FromBody] RequestChangeQuantity request)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                var existedCartProd = await _context.ProductInCarts.Where(x => x.Id == request.IdCart && x.IdProduct == request.IdProduct).FirstOrDefaultAsync();
+                if(existedCartProd == null)
+                {
+                    return NotFound();
+                }
+                existedCartProd.Quantity++;
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return StatusCode(200);
+            }
+            catch (Exception)
+            {
+                await transaction.RollbackAsync();
+                return StatusCode(500);
+            }
+        }
+        [HttpPost("dicrementProd")]
+        public async Task<ActionResult> DicrementProduct([FromBody] RequestChangeQuantity request)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                var existedCartProd = await _context.ProductInCarts.Where(x => x.Id == request.IdCart && x.IdProduct == request.IdProduct).FirstOrDefaultAsync();
+                if(existedCartProd == null)
+                {
+                    return NotFound();
+                }
+                existedCartProd.Quantity--;
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return StatusCode(200);
+            }
+            catch (Exception)
+            {
+                await transaction.RollbackAsync();
+                return StatusCode(500);
+            }
+        }
+    }
+}

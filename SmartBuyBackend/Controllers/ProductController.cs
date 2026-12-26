@@ -98,30 +98,35 @@ namespace SmartBuyBackend.Controllers
             try
             {
                 var list = await (from c in _context.ProductInCarts
-                                    join p in _context.Products on c.IdProduct equals p.Id
-                                    join s in _context.SecondCategories on p.SecondCategory equals s.Id
-                                    join m in _context.Users on p.Seller equals m.Id
-                                    where c.IdUser == userId select new ProductInCartDTO()
-                                    {
-                                        IdOrder = c.IdOrder,
-                                        IdProduct = c.IdProduct,
-                                        IdUser = c.IdUser,
-                                        Quantity = c.Quantity,
-                                        IsSelected = c.IsSelected,
-                                        TotalCost = c.TotalCost,
-                                        /////////////////////////
-                                        ProductName = p.Name,
-                                        ProductCost = p.Cost,
-                                        Description = p.Description,
-                                        IsAvailable = p.IsAvailable,
-                                        SecondCategoryName = s.Name,
-                                        SellerName = m.Name
-                                    }).ToListAsync();
-                                    return Ok(list);
+                  join p in _context.Products on c.IdProduct equals p.Id
+                  join i in _context.ProductImages on p.Id equals i.IdProduct
+                  join s in _context.SecondCategories on p.SecondCategory equals s.Id into secGroup
+                  from s in secGroup.DefaultIfEmpty()
+                  join m in _context.Users on p.Seller equals m.Id into sellerGroup
+                  from m in sellerGroup.DefaultIfEmpty()
+                  where c.IdUser == userId && c.IdOrder == null && i.IsPrimary == true
+                  select new ProductInCartDTO()
+                  {
+                      Id = c.Id,
+                      IdOrder = c.IdOrder,
+                      IdProduct = c.IdProduct,
+                      IdUser = c.IdUser,
+                      Quantity = c.Quantity,
+                      IsSelected = c.IsSelected,
+                      TotalCost = c.TotalCost,
+                      ProductName = p.Name,
+                      ProductCost = p.Cost,
+                      Description = p.Description,
+                      IsAvailable = p.IsAvailable,
+                      SecondCategoryName = s != null ? s.Name : "",
+                      SellerName = m != null ? m.Name : "",
+                      BytedImage = i.CodedImage
+                  }).ToListAsync();
+                return Ok(ApiResult<List<ProductInCartDTO>>.Ok(list));
             }
             catch (Exception ex)
             {
-                return StatusCode(500);
+                return StatusCode(500, ApiResult<List<ProductInCartDTO>>.Fail(ex.InnerException?.Message ?? ex.Message));
             }
         }
     }

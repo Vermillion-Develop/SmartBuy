@@ -4,7 +4,8 @@ namespace SmartBuyShared.Models;
 
 public class ProductInCartDTO
 {
-    public int IdOrder { get; set; }
+    public int Id { get; set; }
+    public int? IdOrder { get; set; }
     public int IdProduct { get; set; }
     public int IdUser { get; set; }
     public int? Quantity { get; set; }
@@ -17,4 +18,5 @@ public class ProductInCartDTO
     public bool? IsAvailable {get; set;}
     public string? SecondCategoryName {get; set;}
     public string? SellerName {get; set;}
+    public byte[]? BytedImage {get; set;}
 }

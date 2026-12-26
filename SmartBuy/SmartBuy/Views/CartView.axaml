@@ -3,32 +3,140 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:SmartBuy.ViewModels"
+             xmlns:local="using:SmartBuy.Services.HelpMethods"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SmartBuy.Views.CartView"
              x:DataType="vm:CartViewModel"
              >
-             <Grid ColumnDefinitions="60*, 40*">
-                <ListBox Grid.Column="0" ItemsSource="{Binding GettedProductsInCart}">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel>
-                                <Grid>
-                                    <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#58FFC0CB" />
-                                    <Border HorizontalAlignment="Left" MaxWidth="200" ClipToBounds="True" CornerRadius="15">
-                                        <Image Source="/Assets/logo.png" />
-                                    </Border>
-                                    <TextBlock HorizontalAlignment="Center" Text="{Binding Description}" />
-                                    <TextBlock HorizontalAlignment="Right" Text="{Binding ProductName}" />
-                                </Grid>
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                    <ListBox.Styles>
-                        <Style Selector="ListBoxItem">
-                            <Setter Property="Padding" Value="0" />
-                            <Setter Property="Margin" Value="0" />
+            <UserControl.Resources>
+                <local:PgNameConverter x:Key="PgNameConverter"/>
+            </UserControl.Resources>
+        <Border BorderThickness="20" BorderBrush="#2B2B2B">
+        <Grid ColumnDefinitions="65*, 35*" ColumnSpacing="20" Background="#2B2B2B">
+        
+        <!-- ЛЕВАЯ ЧАСТЬ: Список товаров в корзине -->
+        <Grid Grid.Column="0" RowDefinitions="Auto, *">
+            <TextBlock Grid.Row="0" Text="Корзина" Foreground="white" FontSize="24" FontWeight="Bold" Margin="0,0,0,15"/>
+            
+            <ListBox Grid.Row="1" ItemsSource="{Binding GettedProductsInCart}" Background="Transparent">
+                <ListBox.Styles>
+                    <Style Selector="ListBoxItem">
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Margin" Value="0,0,0,12"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    </Style>
+                    <!-- Убираем стандартную подсветку при наведении/выделении элемента списка -->
+                    <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="Transparent"/>
+                    </Style>
+                    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                        <Setter Property="Background" Value="Transparent"/>
+                    </Style>
+                </ListBox.Styles>
+
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="Black" BorderThickness="1" CornerRadius="12" Padding="12" Background="#45162D">
+                            <Grid ColumnDefinitions="100, *, Auto, Auto, Auto" ColumnSpacing="15">
+                                
+                                <!-- 1. Картинка (заглушка) -->
+                                <Border Grid.Column="0" Width="100" Height="100" CornerRadius="8" ClipToBounds="True" Background="#F5F5F5">
+                                    <Image Source="{Binding ReadyImage}" Stretch="UniformToFill"/>
+                                </Border>
+
+                                <!-- 2. Наименование и описание -->
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                                    <TextBlock Text="{Binding ProductName}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Description}" FontSize="12" Foreground="Gray" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+
+                                <!-- 3. Счетчик количества (- / кол-во / +) -->
+                                <Border Grid.Column="2" VerticalAlignment="Center" BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="8" Padding="4">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Button CommandParameter="{Binding}" Content="−" Command="{Binding $parent[ListBox].DataContext.MinusQuantityCommand}" Width="28" Height="28" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                                        <TextBlock Text="{Binding Quantity}" VerticalAlignment="Center" FontWeight="SemiBold" MinWidth="20" TextAlignment="Center"/>
+                                        <Button CommandParameter="{Binding}" Command="{Binding $parent[ListBox].DataContext.AddQuantityCommand}" Content="+" Width="28" Height="28" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 4. Общая цена за позицию -->
+                                <StackPanel Grid.Column="3" VerticalAlignment="Center" MinWidth="90" HorizontalAlignment="Right">
+                                <TextBlock Text="{Binding TotalCost}" />
+                                </StackPanel>
+
+                                <!-- 5. Кнопка удаления (крестик) -->
+                                <Button Grid.Column="4" Content="X" Foreground="Red" VerticalAlignment="Top" Background="Transparent" Padding="6"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <!-- ПРАВАЯ ЧАСТЬ: Оформление заказа и реквизиты -->
+        <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1" CornerRadius="12" Padding="20" Background="#45162D" VerticalAlignment="Top">
+            <StackPanel Spacing="16">
+                <TextBlock Text="Оформление заказа" FontSize="20" FontWeight="Bold"/>
+
+                <!-- Адрес доставки -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Адрес доставки" FontWeight="SemiBold" FontSize="14"/>
+                    <ComboBox HorizontalAlignment="Stretch" SelectedIndex="0" ItemsSource="{Binding GettedAdresses}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock>
+                                        <Run Text="{Binding NameTown}" />
+                                        <Run Text="{Binding NameDistrict}" />
+                                        <Run Text="{Binding Name}" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Получатель / Контакты -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Получатель" FontWeight="SemiBold" FontSize="14"/>
+                </StackPanel>
+
+                <!-- Способ оплаты -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Способ оплаты" FontWeight="SemiBold" FontSize="14"/>
+                    <ComboBox HorizontalAlignment="Stretch" SelectedIndex="0" ItemsSource="{Binding GettedTypePayments}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource PgNameConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <Separator Background="#E0E0E0" Height="1" Margin="0,4"/>
+
+                <!-- Итоговые суммы -->
+                <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto" RowSpacing="8">
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Доставка:" Foreground="Gray"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="Бесплатно" Foreground="Green"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Итого к оплате:" FontSize="18" FontWeight="Bold" Margin="0,6,0,0"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1"  FontWeight="Bold" Margin="0,6,0,0" Text="{Binding TotalCost}" />
+                </Grid>
+
+                <!-- Кнопка оформления -->
+                <Button Content="Оформить заказ" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="12" FontSize="16" FontWeight="SemiBold" CornerRadius="8" Background="#9E2E64" Foreground="White">
+                    <Button.Styles>
+                        <Style Selector=":pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#A54975" />
+                            <Setter Property="Foreground" Value="WhiteSmoke" />
                         </Style>
-                    </ListBox.Styles>
-                </ListBox>
-             </Grid>
+                    </Button.Styles>
+                </Button>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+    </Border>
 </UserControl>

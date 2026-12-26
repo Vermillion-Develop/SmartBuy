@@ -192,6 +192,11 @@ public partial class MainViewModel : ViewModelBase
             LoginedUser.Instance.Login(newUser.Data);
             await CloseAuthViews();
         }
+        else
+        {
+            Error = "Неверный логин или пароль";
+            return; 
+        }
     }
     
 }

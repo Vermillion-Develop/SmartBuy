@@ -6,31 +6,103 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SmartBuy.Views.ProductFormView"
              x:DataType="vm:ProductFormViewModel">
-             <Grid RowDefinitions="*, auto" ColumnDefinitions="50*,50*" Background="GhostWhite">
-               <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left" Background="Red" Margin="15,15,0,0">
-                  <TextBlock FontSize="18"  Margin="0,0,15,0" Foreground="Black" Text="{Binding SelectedProduct.CategoryName}"/>
-                  <TextBlock FontSize="18" Foreground="Black" Text="{Binding SelectedProduct.SecondCategoryName}"/>
-               </StackPanel>
-                <Carousel HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="10,50,10,0" Grid.Column="0" Grid.Row="0" MaxHeight="500" MaxWidth="500"  ItemsSource="{Binding SelectedProduct.ReadyImages}">
-                  <Carousel.PageTransition>
-                     <PageSlide Duration="0:0:0.3" Orientation="Horizontal"/>
-                  </Carousel.PageTransition>
-                  <Carousel.ItemTemplate>
-                     <DataTemplate>
-                        <Border CornerRadius="25" BorderThickness="1"  ClipToBounds="True">
-                           <Image Source="{Binding}" Stretch="Uniform"/>
-                        </Border>
-                     </DataTemplate>
-                  </Carousel.ItemTemplate>
-                </Carousel>
-                <WrapPanel Grid.Column="1" Orientation="Vertical" Margin="0,50,0,0">
-                  <TextBlock FontSize="24" Margin="0,0,0,10" HorizontalAlignment="Center" FontWeight="Bold" Foreground="Black" Text="{Binding SelectedProduct.Name}" />
-                  <TextBlock FontSize="20" HorizontalAlignment="Center" Foreground="#45162D">
-                     <Run Text="{Binding SelectedProduct.Cost}"/>
-                     <Run Text=" руб."/>
-                  </TextBlock>
-                  <TextBlock TextWrapping="Wrap"  Margin="0,10,0,0" FontSize="18" Foreground="Black" Text="{Binding SelectedProduct.Description}"/>
-                  <Button Command="{Binding AddToCartCommand}" HorizontalAlignment="Center" Foreground="White" Background="Red" Margin="0,15,0,0" Content="В корзину"/>
-                </WrapPanel>
-             </Grid>
+             <ScrollViewer Background="#2B2B2B" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Grid RowDefinitions="Auto, *" ColumnDefinitions="50*, 50*" Margin="20" ColumnSpacing="25" RowSpacing="15" >
+
+            <!-- Верхняя строка: Хлебные крошки (Категория / Подкатегория) -->
+            <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                    Background="#3D1227" BorderBrush="#632242" BorderThickness="1"
+                    CornerRadius="8" Padding="12,8" HorizontalAlignment="Left">
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <TextBlock FontSize="14" Foreground="#D4A5BC" Text="{Binding SelectedProduct.CategoryName}"/>
+                    <TextBlock FontSize="14" Foreground="#8C4A6B" Text="›"/>
+                    <TextBlock FontSize="14" Foreground="White" FontWeight="SemiBold" Text="{Binding SelectedProduct.SecondCategoryName}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ЛЕВАЯ КОЛОНКА: Карточка с каруселью картинок -->
+            <Border Grid.Row="1" Grid.Column="0"
+                    Background="#3D1227" BorderBrush="#632242" BorderThickness="1"
+                    CornerRadius="12" Padding="15" VerticalAlignment="Top">
+                <Grid>
+                    <Carousel x:Name="ProductCarousel"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Center"
+                              MaxHeight="480"
+                              ItemsSource="{Binding SelectedProduct.ReadyImages}">
+                        <Carousel.PageTransition>
+                            <PageSlide Duration="0:0:0.3" Orientation="Horizontal"/>
+                        </Carousel.PageTransition>
+                        <Carousel.ItemTemplate>
+                            <DataTemplate>
+                                <Border CornerRadius="10" ClipToBounds="True" Background="#2B0B1B">
+                                    <Image Source="{Binding}" Stretch="Uniform"/>
+                                </Border>
+                            </DataTemplate>
+                        </Carousel.ItemTemplate>
+                    </Carousel>
+
+                    <!-- Кнопка "Назад" для карусели -->
+                    <Button Content="‹"
+                            Command="{Binding #ProductCarousel.Previous}"
+                            HorizontalAlignment="Left" VerticalAlignment="Center"
+                            Width="36" Height="36" CornerRadius="18"
+                            Background="#80230816" Foreground="White" BorderBrush="#632242" BorderThickness="1"
+                            FontSize="20" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+
+                    <!-- Кнопка "Вперед" для карусели -->
+                    <Button Content="›"
+                            Command="{Binding #ProductCarousel.Next}"
+                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                            Width="36" Height="36" CornerRadius="18"
+                            Background="#80230816" Foreground="White" BorderBrush="#632242" BorderThickness="1"
+                            FontSize="20" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- ПРАВАЯ КОЛОНКА: Информация о товаре и покупка -->
+            <Border Grid.Row="1" Grid.Column="1"
+                    Background="#3D1227" BorderBrush="#632242" BorderThickness="1"
+                    CornerRadius="12" Padding="24" VerticalAlignment="Top">
+                <StackPanel Spacing="18">
+
+                    <!-- Название товара -->
+                    <TextBlock FontSize="26" FontWeight="Bold" Foreground="White"
+                               TextWrapping="Wrap"
+                               Text="{Binding SelectedProduct.Name}"/>
+
+                    <!-- Плашка с ценой -->
+                    <Border Background="#2D0C1C" BorderBrush="#541B37" BorderThickness="1"
+                            CornerRadius="10" Padding="16,12">
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <TextBlock FontSize="28" FontWeight="Bold" Foreground="White" Text="{Binding SelectedProduct.Cost, StringFormat='{}{0:N0}'}"/>
+                            <TextBlock FontSize="22" FontWeight="SemiBold" Foreground="#E07A9F" VerticalAlignment="Bottom" Margin="0,0,0,2" Text="₽"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Кнопка "В корзину" в стиле кнопки "Оформить заказ" -->
+                    <Button Command="{Binding AddToCartCommand}"
+                            Content="В корзину"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Padding="14" FontSize="16" FontWeight="SemiBold"
+                            CornerRadius="8"
+                            Background="#A32C66" Foreground="White"/>
+
+                    <Separator Background="#541B37" Height="1" Margin="0,4"/>
+
+                    <!-- Описание товара -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Описание" FontSize="18" FontWeight="SemiBold" Foreground="White"/>
+                        <TextBlock TextWrapping="Wrap"
+                                   FontSize="15" LineHeight="22"
+                                   Foreground="#E6C8D6"
+                                   Text="{Binding SelectedProduct.Description}"/>
+                    </StackPanel>
+
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </ScrollViewer>
 </UserControl>
