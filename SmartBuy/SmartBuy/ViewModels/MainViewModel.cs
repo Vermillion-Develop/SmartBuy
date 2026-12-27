@@ -24,6 +24,9 @@ public partial class MainViewModel : ViewModelBase
 
     private IUserApi _userApi;
 
+    [ObservableProperty]
+    private bool _searchActive = true;
+
     #region Views
 
         [ObservableProperty]
@@ -80,38 +83,43 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     public async Task OpenCatalogView()
     {
+        SearchActive = true;
         CurrentView = new PrimaryViewModel(this);
     }
 
     [RelayCommand]
     public async Task OpenProfileViewAsync()
     {
-        if (!LoginedUser.Instance.IsLogined)
+        if (LoginedUser.Instance.CurrentUser == null)
         {
             await ChangeVisibilityViewLoginAsync();
-            if (LoginedUser.Instance.IsLogined)
+            if (LoginedUser.Instance.CurrentUser != null)
             {
+                SearchActive = false;
                 CurrentView = new ProfileViewModel(this);
             }
         }
-        else
+        else if (LoginedUser.Instance.CurrentUser != null)
         {
+            SearchActive = false;
             CurrentView = new ProfileViewModel(this);
         }
     }
     [RelayCommand]
     public async Task OpenCartAsync()
     {
-        if (!LoginedUser.Instance.IsLogined)
+        if (LoginedUser.Instance.CurrentUser == null)
         {
             await ChangeVisibilityViewLoginAsync();
-            if (LoginedUser.Instance.IsLogined)
+            if (LoginedUser.Instance.CurrentUser != null)
             {
+                SearchActive = false;
                 CurrentView = new CartViewModel(this);
             }
         }
-        else
+        else if (LoginedUser.Instance.CurrentUser != null)
         {
+            SearchActive = false;
             CurrentView = new CartViewModel(this);
         }
     }
@@ -142,6 +150,7 @@ public partial class MainViewModel : ViewModelBase
 
     public async Task OpenProductForm(ProductUI product)
     {
+        SearchActive = false;
         CurrentView = new ProductFormViewModel(this, product);
     }
 
@@ -202,7 +211,20 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     public async Task OpenOrderView()
     {
-        CurrentView = new OrdersViewModel(this);
+         if (LoginedUser.Instance.CurrentUser == null)
+        {
+            await ChangeVisibilityViewLoginAsync();
+            if (LoginedUser.Instance.CurrentUser != null)
+            {
+                SearchActive = false;
+                CurrentView = new OrdersViewModel(this);
+            }
+        }
+        else if (LoginedUser.Instance.CurrentUser != null)
+        {
+            SearchActive = false;
+            CurrentView = new OrdersViewModel(this);
+        }
     }
     
 }

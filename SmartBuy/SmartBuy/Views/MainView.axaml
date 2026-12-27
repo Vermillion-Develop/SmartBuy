@@ -20,7 +20,8 @@
                     <Button Command="{Binding OpenCatalogViewCommand}" Background="Transparent" HorizontalAlignment="Left" Margin="20,10,0,10" MaxWidth="125" MinWidth="50">
                         <Image HorizontalAlignment="Left" MaxWidth="125" MinWidth="50" Source="/Assets/logo.png"/>
                     </Button>
-                    <TextBox Background="White" Foreground="Black" PlaceholderForeground="Black" PlaceholderText="Поиск товара" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"  MinWidth="300" MaxWidth="300" Margin="0,0,50,0">
+                    <TextBox Background="White" Foreground="Black" PlaceholderForeground="Black" x:CompileBindings="False"
+         Text="{Binding CurrentView.SearchText, Mode=TwoWay}" IsVisible="{Binding SearchActive}" PlaceholderText="Поиск товара" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"  MinWidth="300" MaxWidth="300" Margin="0,0,50,0">
                         <TextBox.Styles>
                             <Style Selector=":focus /template/ Border#PART_BorderElement">
                                 <Setter Property="Background" Value="white"/>
@@ -31,7 +32,7 @@
                         </TextBox.Styles>
                     </TextBox>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                        <Button Margin="0,20,10,20">
+                        <Button Command="{Binding OpenCatalogViewCommand}" Margin="0,20,10,20">
                             <Image Width="30"  Source="/Assets/home.png" />
                         </Button>
                         <Button Command="{Binding OpenCartCommand}" Margin="0,20,10,20">
@@ -76,15 +77,6 @@
                                         </StackPanel>
                                         </MenuItem.Header>
                                     </MenuItem>
-                                    <MenuItem>
-                                        <MenuItem.Header>
-                                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                                                <Image Margin="0,0,15,0" VerticalAlignment="Center" Width="30" Source="/Assets/exit.png" />
-                                                <TextBlock VerticalAlignment="Center" Text="Выход" />
-                                        </StackPanel>
-                                        </MenuItem.Header>
-                                    </MenuItem>
-
                                 </MenuFlyout>
                             </Button.Flyout>
                         </Button>

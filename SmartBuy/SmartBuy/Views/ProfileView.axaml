@@ -2,10 +2,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="using:SmartBuy.Services.HelpMethods"
              xmlns:vm="using:SmartBuy.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SmartBuy.Views.ProfileView"
              x:DataType="vm:ProfileViewModel">
+             <UserControl.Resources>
+                <local:PgNameConverter x:Key="PgNameConverter"/>
+            </UserControl.Resources>
                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Background="#242424">
         <StackPanel Margin="25,20" Spacing="25">
 
@@ -49,7 +53,7 @@
                     </StackPanel>
 
                     <!-- 3. Кнопка выхода из аккаунта (опционально) -->
-                    <Button Grid.Column="2" Content="Выйти" VerticalAlignment="Top"
+                    <Button Command="{Binding QuitFromAccountCommand}" Grid.Column="2" Content="Выйти" VerticalAlignment="Top"
                             Padding="16,8" FontSize="13" FontWeight="SemiBold" CornerRadius="8"
                             Background="#2D0C1C" BorderBrush="#632242" BorderThickness="1" Foreground="#E6C8D6"/>
                 </Grid>
@@ -92,7 +96,7 @@
                                         </TextBlock>
                                         <Border Grid.Column="1" Background="#2D0C1C" BorderBrush="#541B37" BorderThickness="1"
                                                 CornerRadius="6" Padding="8,3">
-                                            <TextBlock Text="{Binding Status}" FontSize="12" Foreground="#E07A9F" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Status, Converter={StaticResource PgNameConverter}}" FontSize="12" Foreground="#E07A9F" FontWeight="SemiBold"/>
                                         </Border>
                                     </Grid>
 
@@ -125,7 +129,7 @@
                                     </StackPanel>
 
                                     <!-- Кнопка "Подробнее" -->
-                                    <Button Content="Подробнее"
+                                    <Button Command="{Binding $parent[ListBox].DataContext.OpenOrderCommand}" Content="Подробнее"
                                             CommandParameter="{Binding}"
                                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                                             Padding="10" FontSize="14" FontWeight="SemiBold" CornerRadius="8"

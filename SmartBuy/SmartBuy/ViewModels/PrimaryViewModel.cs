@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -41,6 +42,9 @@ public partial class PrimaryViewModel : ViewModelBase
 
     //Таймер
     private CancellationTokenSource? _closeTimer;
+
+    [ObservableProperty]
+    private string? _searchText;
 
 
     //Булево загрузки(анимация)
@@ -228,7 +232,19 @@ public partial class PrimaryViewModel : ViewModelBase
     [RelayCommand]
     public async Task OpenFormProductAsync(ProductUI selectedProduct)
     {
-        await IsLoadingAsync();
         await _mainView.OpenProductForm(selectedProduct);
     }
+
+    async partial void OnSearchTextChanging(string? value)
+    {
+        FilteredProducts.Clear();
+
+        var filtered = string.IsNullOrWhiteSpace(value) ? GettedProducts: GettedProducts.Where(x => x.Name != null && x.Name.StartsWith(value.Trim(), StringComparison.OrdinalIgnoreCase));
+
+        foreach (var item in filtered)
+        {
+            await AddingUIProduct(item);
+        }
+    }
+
 }
