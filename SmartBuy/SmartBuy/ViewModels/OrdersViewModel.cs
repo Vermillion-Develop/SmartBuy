@@ -3,11 +3,13 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using MsBox.Avalonia;
 using SmartBuy.Services.Api;
 using SmartBuy.Services.HelpMethods;
 using SmartBuy.Services.Interfaces;
 using SmartBuy.Services.StaticClasses;
+using SmartBuyShared.Enumerations;
 using SmartBuyShared.Models;
 using SmartBuyShared.ModelsDTO;
 
@@ -98,9 +100,26 @@ public partial class OrdersViewModel : ViewModelBase
         }
     }
 
+    [RelayCommand]
+    public async Task ChangeStatusOrderAsync()
+    {
+        if(SelectedOrder == null)
+        {
+            Error = "Выберите заказ для отмены";
+            return;
+        }
+        var result = await _orderApi.ChangeStatusOrder(SelectedOrder.Id, OrderStatusEnum.Denied);
+        if (result.IsSuccess)
+        {
+            await GetOrdersAsync();
+        }
+    }
     async partial void OnSelectedOrderChanged(OrderDTO? value)
     {
-
+        if (value.Status ==  OrderStatusEnum.Denied)
+        {
+            value.OrderDenied = false;
+        }
         ProductInOrder.Clear();
         foreach (var item in GettedProductsUI.Where(x => x.IdOrder == value.Id))
         {

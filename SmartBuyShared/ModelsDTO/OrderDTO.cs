@@ -20,6 +20,7 @@ public class OrderDTO
     public AdressDTO? FullAdress { get; set; }
     public string? NameBuyer { get; set; }
     public string? SecondNameBuyer { get; set; }
+    public bool? OrderDenied { get; set; }
 
 
 }

@@ -173,7 +173,8 @@
                     </Grid>
 
                     <Button Content="Отменить заказ"
-
+                            Command="{Binding ChangeStatusOrderCommand}"
+                            IsVisible="{Binding SelectedOrder.OrderDenied}"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                             Padding="12" FontSize="14" FontWeight="SemiBold" CornerRadius="8"
                             Background="#A32C66" Foreground="White"/>

@@ -119,12 +119,10 @@ public class OrderApi : IOrderApi
             {
                 return new ApiResult<bool>(){IsSuccess = true};
             }
-            await MessageBoxManager.GetMessageBoxStandard("Ошибка", "Ошибка при создании заказа", MsBox.Avalonia.Enums.ButtonEnum.Ok).ShowAsync();
             return new ApiResult<bool>(){IsSuccess = false, ErrorMessage = "Ошибка при создании заказа"};
         }
         catch (Exception ex)
         {
-            await MessageBoxManager.GetMessageBoxStandard("Ошибка", ex.Message, MsBox.Avalonia.Enums.ButtonEnum.Ok).ShowAsync();
             return new ApiResult<bool>(){IsSuccess = false, ErrorMessage  =  ex.Message};
         }
     }
@@ -145,6 +143,24 @@ public class OrderApi : IOrderApi
         catch (Exception ex)
         {
             return ApiResult<List<OrderDTO>>.Fail(ex.Message);
+        }
+    }
+
+    public async Task<ApiResult<bool>> ChangeStatusOrder(int orderId, OrderStatusEnum selectedOrderStatus)
+    {
+       try
+        {
+            RequestChangeStatusOrder request = new(){OrderId = orderId, NewStatus = selectedOrderStatus};
+            var response = await _httpClient.PostAsJsonAsync("api/Order/changeStatusOrder", request);
+            if (response.IsSuccessStatusCode)
+            {
+                return new ApiResult<bool>(){IsSuccess = true};
+            }
+            return new ApiResult<bool>(){IsSuccess = false, ErrorMessage = "Ошибка при создании заказа"};
+        }
+        catch (Exception ex)
+        {
+            return new ApiResult<bool>(){IsSuccess = false, ErrorMessage  =  ex.Message};
         }
     }
 

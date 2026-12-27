@@ -17,4 +17,5 @@ public interface IOrderApi
     Task<ApiResult<bool>> MakeOrderAsync(TypeDeliveryEnum selectedDelivery, int buyer, int? seller, 
     TypePaymentEnum selectedPayment, int quantityProd, decimal totalCost, string home, int idStreet, List<int> prods);
     Task<ApiResult<List<OrderDTO>>> GetOrdersAsync(int userId);
+    Task<ApiResult<bool>> ChangeStatusOrder(int orderId, OrderStatusEnum selectedOrderStatus);
 }

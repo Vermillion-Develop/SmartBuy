@@ -232,5 +232,28 @@ namespace SmartBuyBackend.Controllers
                 return StatusCode(500);
             }
         }
+
+        [HttpPost("changeStatusOrder")]
+        public async Task<ActionResult> ChangeStatusOrder([FromBody] RequestChangeStatusOrder request)
+        {
+            using var  transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                var existedOrder = await _context.Orders.Where(x => x.Id == request.OrderId).FirstOrDefaultAsync();
+                if(existedOrder == null)
+                {
+                    return NotFound();
+                }
+                existedOrder.Status = request.NewStatus;
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return StatusCode(200);
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync();
+                return StatusCode(500);
+            }
+        }
     }
 }
