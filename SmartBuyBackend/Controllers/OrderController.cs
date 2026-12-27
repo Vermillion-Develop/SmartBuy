@@ -161,7 +161,7 @@ namespace SmartBuyBackend.Controllers
                     Payment = request.Payment,
                     ProductQuantity = request.ProductQuantity,
                     TotalCost = request.TotalCost,
-                    Status = OrderStatusEnum.Accepted,
+                    Status = OrderStatusEnum.Mading,
                     Home = request.Home,
                     IdStreet = request.IdStreet
                 };

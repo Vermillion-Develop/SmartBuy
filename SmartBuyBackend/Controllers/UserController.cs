@@ -23,10 +23,19 @@ namespace SmartBuyBackend.Controllers
         {
             try
             {
+                var existedDatalog = await _context.UserDatalogs.Where(x => x.Email == request.Login).FirstOrDefaultAsync();
+                if(existedDatalog == null)
+                {
+                    return NotFound();
+                }
+                if(!BCrypt.Net.BCrypt.Verify(request.Password, existedDatalog.HashedPassword))
+                {
+                    return NotFound();
+                }
                 var existedUser = await (from u in _context.Users 
                 join d in _context.UserDatalogs on u.Datalogs 
                 equals d.Id 
-                where d.Email == request.Login && d.HashedPassword == request.Password
+                where d.Email == request.Login
                 select new UserDTO()
                 {
                     Id = u.Id,
@@ -49,6 +58,7 @@ namespace SmartBuyBackend.Controllers
                 {
                     return NotFound();
                 }
+                
                 return Ok(existedUser);
             }
             catch (Exception ex)
@@ -74,10 +84,11 @@ namespace SmartBuyBackend.Controllers
                 {
                     return BadRequest();
                 }
+                string hashed = BCrypt.Net.BCrypt.HashPassword(request.Password);
                 var newDataLog = new Datalogs()
                 {
                     Email = request.Email,
-                    HashedPassword = request.Password  
+                    HashedPassword = hashed 
                 };
                 await _context.UserDatalogs.AddAsync(newDataLog);
                 await _context.SaveChangesAsync();

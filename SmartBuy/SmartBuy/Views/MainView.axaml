@@ -103,7 +103,7 @@
                             </Button>
                         </Grid>
                         <TextBox Text="{Binding Email}" Margin="5" PlaceholderText="E-mail"/>
-                        <TextBox Text="{Binding Password}" Margin="5" PlaceholderText="Пароль" />
+                        <TextBox PasswordChar="*" Text="{Binding Password}" Margin="5" PlaceholderText="Пароль" />
                         <StackPanel Margin="5,5,5,10" Orientation="Horizontal">
                             <Button Command="{Binding SignInCommand}" Background="#9E2E64" Foreground="White" Margin="0,0,3,0" Content="Войти">
                                 <Button.Styles>

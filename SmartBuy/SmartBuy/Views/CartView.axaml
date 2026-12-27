@@ -98,6 +98,10 @@
                 <!-- Получатель / Контакты -->
                 <StackPanel Spacing="6">
                     <TextBlock Text="Получатель" FontWeight="SemiBold" FontSize="14"/>
+                    <TextBlock FontWeight="SemiBold" FontSize="14">
+                        <Run Text="{Binding Usr.Name}" />
+                        <Run Text="{Binding Usr.SecondName}" />
+                    </TextBlock>
                 </StackPanel>
 
                 <!-- Способ оплаты -->
